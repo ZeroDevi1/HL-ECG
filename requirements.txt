@@ -1,0 +1,10 @@
+# Core HL-ECG training, inference, and figure reproduction (CPU only, zero NN needed)
+numpy>=1.26,<3
+scipy>=1.12
+scikit-learn>=1.4
+pandas>=2.1
+matplotlib>=3.8
+
+# Optional: only required if reproducing PyTorch/ONNX neural baselines
+# torch>=2.3
+# onnxruntime>=1.18

@@ -1,0 +1,57 @@
+[
+  {
+    "class": "AMI",
+    "target_spec_dev": 0.9,
+    "patch_ms": 22.274,
+    "other_70_classes_changed_predictions": 0,
+    "other_70_classes_max_prob_drift": 0.0,
+    "fold10_auroc": 0.9207,
+    "fold10_recall_before": 0.6,
+    "fold10_recall_after": 0.7714,
+    "fold10_spec_after": 0.9112
+  },
+  {
+    "class": "IMI",
+    "target_spec_dev": 0.9,
+    "patch_ms": 0.867,
+    "other_70_classes_changed_predictions": 0,
+    "other_70_classes_max_prob_drift": 0.0,
+    "fold10_auroc": 0.9207,
+    "fold10_recall_before": 0.6292,
+    "fold10_recall_after": 0.7566,
+    "fold10_spec_after": 0.8964
+  },
+  {
+    "class": "AFIB",
+    "target_spec_dev": 0.95,
+    "patch_ms": 0.625,
+    "other_70_classes_changed_predictions": 0,
+    "other_70_classes_max_prob_drift": 0.0,
+    "fold10_auroc": 0.9836,
+    "fold10_recall_before": 0.8816,
+    "fold10_recall_after": 0.9605,
+    "fold10_spec_after": 0.956
+  },
+  {
+    "class": "CLBBB",
+    "target_spec_dev": 0.95,
+    "patch_ms": 1.067,
+    "other_70_classes_changed_predictions": 0,
+    "other_70_classes_max_prob_drift": 0.0,
+    "fold10_auroc": 0.9952,
+    "fold10_recall_before": 0.7963,
+    "fold10_recall_after": 0.9815,
+    "fold10_spec_after": 0.9813
+  },
+  {
+    "class": "LNGQT",
+    "target_spec_dev": 0.9,
+    "patch_ms": 0.768,
+    "other_70_classes_changed_predictions": 0,
+    "other_70_classes_max_prob_drift": 0.0,
+    "fold10_auroc": 0.8871,
+    "fold10_recall_before": 0.0909,
+    "fold10_recall_after": 0.4545,
+    "fold10_spec_after": 0.9131
+  }
+]

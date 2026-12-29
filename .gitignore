@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+
+# Large external datasets & optional neural checkpoints (download from PhysioNet)
+data/
+models/
+*.zip
+*.pt
+*.pth
+*.onnx
+
+# Large temporary numpy arrays (keep compact results/hl_std12_w2.npy)
+results/*_probs.npy
+results/*_probs_*.npy
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Kotlin / JVM build outputs
+*.jar
+*.class
+.gradle/
+build/

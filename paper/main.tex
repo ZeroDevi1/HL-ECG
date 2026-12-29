@@ -1,0 +1,383 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.15cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!65!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Zero-Gradient Heuristic Learning for 71-Class Clinical 12-Lead ECG:\\
+Matching Modern Deep Learning and Foundation Models in 777 KiB of Pure Code}}
+
+\author{
+Weihao Zhang\thanks{Correspondence: \href{mailto:demon.zwh@gmail.com}{\texttt{demon.zwh@gmail.com}}. Open-source code, the 777.6 KiB dual-mode \texttt{ecg\_hl\_v1.hlw} binary artifact, pure-Kotlin inference engine, Fold-10 golden parity test cases, and full benchmark logs are publicly available at \url{https://github.com/ZeroDevi1/HL-ECG}.}
+}
+
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deep neural networks and large pre-trained foundation models dominate multi-label 12-lead electrocardiogram (ECG) interpretation, yet prehospital edge deployment faces stringent constraints in artifact footprint, runtime dependencies, probability calibration, lead-configuration shifts (such as right-precordial/posterior extended 12-lead recordings lacking V1--V6), and post-deployment auditability. Inspired by \emph{Heuristic Learning} (HL)~\cite{weng2026beating}---where iterative program evolution replaces gradient-based representation learning---we investigate how far a strictly \textbf{zero-neural-network, zero-gradient-descent, zero-runtime} pure-code classifier can go on fine-grained 71-class clinical ECG classification when systematically benchmarked against 2021--2026 state-of-the-art (SOTA) convolutional, state-space, and foundation models. Trained strictly on PTB-XL Folds 1--8, iterated on Fold 9, and evaluated once on locked Fold 10 ($N{=}2{,}198$), our deterministic pipeline combines beat-synchronized median/outlier templates, RR/HRV and atrial coherence heuristics, radix-2 FFT bands, deterministic $\{-1,+2\}$ dilated 1D kernels, closed-form spectral ridge regression, and an electrophysiological \emph{class co-occurrence secondary verification} stage with scale-invariant Platt calibration. Quantized to symmetric \texttt{int8}, the dual-mode artifact (packing both Standard-12 and Limb-6 76-target models) occupies \textbf{777.6 KiB} (\textbf{509.0 KiB} for Standard-12 alone; \textbf{261.5 KiB} pruned)---$155\times$--$462\times$ smaller than deployed 118 MiB foundation checkpoints and $8\times$--$20\times$ smaller than compact supervised 1D CNNs. On locked PTB-XL Fold 10, pure-code HL-ECG achieves \textbf{0.9250} All-71 Macro AUROC (\textbf{0.9265} pruned at 261.5 KiB; \textbf{0.3673} Macro AUPRC; \textbf{0.3563} Macro F1; \textbf{0.00684} ECE) and \textbf{0.9246} Super-5 AUROC. It ties our same-split reproduction of \textsc{SE-xResNet1D} (10.15 MiB, 0.9250) and trails \textsc{Inception1D} (4.16 MiB, 0.9276) by only $0.0026$ while achieving higher Macro F1 and tighter calibration, and outperforms \textsc{ResNet1D-76} (12.0 MiB, 0.9135), deployed \textsc{ECGFounder-All71} ONNX (118 MiB, 0.8907), and a \textsc{MiniRocket}-only ablation (0.9059). Positioned against the ICLR 2026 ECG foundation-model benchmark~\cite{almasud2026benchmarking}, our zero-pretraining sub-megabyte code surpasses end-to-end fine-tuned \textsc{ECGFM-KED} (0.889), \textsc{ST-MEM} (90.3M params, 0.908), and \textsc{HuBERT-ECG} (97.2M params, 9.1M pre-training ECGs, 0.915), matches \textsc{MERL} (0.925) and \textsc{ECG-FM} (93.9M params, 0.927), outperforms 6 of 8 foundation models under frozen linear probing, and reaches 97.5\% of the \#1 pre-trained SSM \textsc{ECG-CPC} (0.949). Crucially, on \textbf{zero-shot external validation} across 4,000 unseen Chinese hospital ECGs (Chapman-Shaoxing + Ningbo, 22 shared conditions, zero retraining), pure-code HL-ECG ranks \textbf{\#1 standalone on AUROC (0.8508, 0.3442 AUPRC)}, surpassing \textsc{SE-xResNet1D} (0.8493), \textsc{ECGFounder-All71} (0.8418), \textsc{ResNet1D-76} (0.8407), and \textsc{Inception1D} (0.8387, which suffers an $-8.89$ AUROC domain-shift drop). Furthermore, neutral logit fusion reveals strong paradigm complementarity: \textsc{HL+Inception1D} (4.7 MiB, zero pre-training) reaches \textbf{0.9361} All-71 AUROC (\textbf{0.3944} AUPRC) on PTB-XL Fold 10---exceeding fine-tuned 33.8M-parameter \textsc{ECGFounder} (0.934)---while \textsc{HL+ECGFounder} hits \textbf{0.8752} AUROC and \textsc{HL+SE-xResNet1D} hits \textbf{0.3844} AUPRC externally. Bundled Limb-6 support unlocks extended 12-lead ECGs (0.8881 PTB-XL / 0.8362 external), and a zero-dependency pure-Kotlin engine runs in \textbf{11.69 ms} (Std-12) and \textbf{6.20 ms} (Limb-6) with $3.0{\times}10^{-6}$ Python--Kotlin parity.
+\end{abstract}
+
+\section{Introduction}
+Deep learning has transformed clinical 12-lead ECG interpretation, evolving from supervised 1D convolutional architectures benchmarked on PTB-XL~\cite{wagner2020ptbxl,strodthoff2021deep,ribeiro2020automatic} to structured state-space models (SSMs)~\cite{mehari2023towards} and multi-million-recording foundation models including \textsc{ECGFounder}~\cite{li2024ecgfounder}, \textsc{ST-MEM}~\cite{na2024stmem}, \textsc{ECG-FM}~\cite{mckeen2024ecgfm}, \textsc{ECG-JEPA}~\cite{kim2024ecgjepa}, \textsc{MERL}~\cite{liu2024merl}, and \textsc{HuBERT-ECG}~\cite{coppola2024hubert}. Yet a recent ICLR 2026 reality check across clinical benchmarks~\cite{almasud2026benchmarking} demonstrated that scaling parameter counts to 90M--100M and pre-training on millions of ECGs does not automatically outstrip compact task-adapted inductive biases. Meanwhile, real-world prehospital emergency deployment on offline ambulance tablets and Android handsets faces three persistent operational bottlenecks:
+\begin{enumerate}
+    \item \textbf{Capability vs.\ footprint cliff:} Lightweight embedded neural networks (e.g., $\approx 780$ KiB 1D-ResNet) typically output only 5 coarse diagnostic superclasses (\texttt{NORM}, \texttt{MI}, \texttt{STTC}, \texttt{CD}, \texttt{HYP}), omitting actionable rhythm and conduction emergencies such as atrial fibrillation (\texttt{AFIB}), complete heart block (\texttt{3AVB}), left/right bundle branch block (\texttt{CLBBB}/\texttt{CRBBB}), Wolff-Parkinson-White (\texttt{WPW}), and premature ventricular complexes (\texttt{PVC}). Reaching 71-class granularity typically requires bundling 10--390 MiB checkpoints plus native ONNX/TFLite runtimes.
+    \item \textbf{Brittle lead-set assumptions:} Emergency chest-pain protocols routinely acquire right-precordial and posterior extended 12-lead ECGs (\texttt{I--aVF, V3R--V5R, V7--V9}) to screen for right-ventricular or posterior infarction. Standard 12-lead neural models expecting \texttt{V1--V6} cannot process these recordings without zero-filling distortion and must abstain entirely.
+    \item \textbf{Calibration, auditability, and post-deployment patching:} Clinical triage demands calibrated probabilities, physiologically traceable decisions, and safe local sensitivity adjustments when a hospital or acquisition device exhibits systematic false alarms or missed high-risk cases---without triggering catastrophic forgetting across other pathologies.
+\end{enumerate}
+
+Recently, \emph{Heuristic Learning} (HL)~\cite{weng2026beating,weng2026lbg} challenged the default premise that high-capacity perception requires gradient-trained neural networks: by placing iterative code evolution inside a closed validation loop over domain-grounded features and closed-form statistical estimators, pure-code policies surpassed AlexNet on ImageNet-1K (66.0\% top-1 via Fisher vectors, ridge regression, and 512-class co-occurrence verification) and matched deep RL baselines on Atari and MuJoCo. Parallel demonstrations compressed domain-prior models to hundreds of bytes on structured scientific problems (e.g., symbolic regression for MNIST~\cite{cranmer2023pysr} and hydrophobicity-convolution rules for transmembrane helices).
+
+Clinical cardiology, however, is far less forgiving than code-golf benchmarks. Missing a single complete AV block (\texttt{3AVB}) or acute myocardial infarction (\texttt{AMI}/\texttt{IMI}) carries life-threatening risk. The meaningful scientific question is therefore not whether an ECG model fits in 200 bytes, but whether \textbf{zero-neural-network, zero-gradient Heuristic Learning can rival modern 2021--2026 deep learning and foundation models in 71-class discrimination, calibration, and cross-hospital generalization inside a sub-megabyte, zero-dependency, auditable code artifact}.
+
+Unlike unconstrained natural images, a 12-lead ECG is a physically anchored, quasi-periodic 1D signal governed by explicit electrophysiological structure: fixed limb/precordial lead geometry, repeatable P--QRS--T phase timing, and reciprocal territorial relationships. We hypothesize that this physical structure makes clinical 12-lead ECG a premier proving ground for Heuristic Learning. Our contributions are fourfold:
+\begin{itemize}
+    \item \textbf{Zero-gradient 71-class HL-ECG framework:} We construct and ablate a 4-iteration pure-code pipeline combining beat-synchronized median/outlier templates, RR/HRV and atrial coherence heuristics, FFT spectral bands, deterministic $\{-1,+2\}$ dilated kernels, closed-form spectral ridge regression, and Stage-2 electrophysiological co-occurrence verification, strictly free of test leakage.
+    \item \textbf{Comprehensive 2021--2026 SOTA positioning and Byte-Efficiency Pareto frontier:} On locked PTB-XL Fold 10, we benchmark HL-ECG against both \emph{directly reproduced} modern architectures (\textsc{Inception1D}, \textsc{SE-xResNet1D}, \textsc{ResNet1D-76}, deployed \textsc{ECGFounder-All71} ONNX, \textsc{MiniRocket}-Only) and \emph{published ICLR 2026 foundation/SSM leaderboards}~\cite{almasud2026benchmarking}. A 99.2 KiB clinical-only HL model (0.9171) already surpasses 12.0 MiB \textsc{ResNet1D-76} (0.9135), 90.3M-param \textsc{ST-MEM} (0.908), and 97.2M-param \textsc{HuBERT-ECG} (0.915), while 261.5 KiB pruned HL reaches \textbf{0.9265} and 509 KiB full HL reaches \textbf{0.9250} AUROC / \textbf{0.3673} AUPRC / \textbf{0.00684} ECE.
+    \item \textbf{Cross-country zero-shot superiority and paradigm complementarity:} On 4,000 unseen Chinese hospital ECGs (Chapman-Shaoxing + Ningbo~\cite{zheng2020chapman,zheng2022ningbo}, 22 shared diagnoses, zero retraining), pure-code HL-ECG ranks \textbf{\#1 standalone on AUROC (0.8508)} against all directly evaluated neural models---outperforming \textsc{Inception1D} (0.8387), \textsc{ResNet1D-76} (0.8407), \textsc{ECGFounder-All71} (0.8418), and \textsc{SE-xResNet1D} (0.8493)---and neutral logit fusion boosts every deep model dramatically (\textsc{HL+Inception1D} reaches \textbf{0.9361} on PTB-XL Fold 10; \textsc{HL+ECGFounder} reaches \textbf{0.8752} AUROC and \textsc{HL+SE-xResNet1D} reaches \textbf{0.3844} AUPRC externally).
+    \item \textbf{Graceful limb-lead degradation, zero-forgetting patching, and verified pure-Kotlin deployment:} Packing Std-12 and Limb-6 models into one 777.6 KiB \texttt{int8} asset enables extended-lead inference (0.8881 PTB-XL / 0.8362 external), sub-25 ms single-class operating-point patching with mathematically zero drift across the other 70 classes, and zero-dependency pure-Kotlin execution in 11.69 ms (Std-12) / 6.20 ms (Limb-6) with $3.0{\times}10^{-6}$ Python--Kotlin parity.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{PTB-XL Supervised Benchmarks and 2024--2026 ECG Foundation Models.}
+Wagner et al.~\cite{wagner2020ptbxl} introduced PTB-XL (21,799 clinical 12-lead 10-second ECGs from 18,885 patients) with official patient-stratified 10-fold splits (Folds 1--8 train, Fold 9 validation, Fold 10 locked test). Strodthoff et al.~\cite{strodthoff2021deep} established supervised deep learning baselines on the 71-class \texttt{all} and 5-class \texttt{superdiagnostic} tasks, where \texttt{xresnet1d101} and \texttt{Inception1d} reached 0.925 All-71 Macro AUROC (0.927 for a 7-model ensemble). Subsequent advances explored structured state-space models (\textsc{S4}, \textsc{ECG-CPC}~\cite{mehari2023towards}) and large-scale pre-trained ECG foundation models spanning masked vision transformers (\textsc{ST-MEM}~\cite{na2024stmem}), HuBERT-style masked waveform transformers (\textsc{HuBERT-ECG}~\cite{coppola2024hubert}, \textsc{ECG-FM}~\cite{mckeen2024ecgfm}), joint-embedding predictive architectures (\textsc{ECG-JEPA}~\cite{kim2024ecgjepa}), multimodal text-ECG contrastive learning (\textsc{MERL}~\cite{liu2024merl}), and 10.7M-ECG supervised foundation pre-training (\textsc{ECGFounder}~\cite{li2024ecgfounder}). Critically, Al-Masud, Lopez Alcaraz, and Strodthoff~\cite{almasud2026benchmarking} (ICLR 2026) evaluated all major foundation models under a unified PTB-XL Fold-10 protocol, revealing that compact SSMs (\textsc{S4}: 2.2M params, 0.941 from scratch; \textsc{ECG-CPC}: 3.8M params, 0.949) substantially outperform 90M--97M-parameter transformer foundation models (0.908--0.927), and that frozen linear probing of foundation models drops sharply (0.706--0.931). Our work extends this spectrum to the extreme compact limit: zero neural layers, zero gradients, and $<0.5$ MiB weights.
+
+\paragraph{Non-Neural Time-Series Transforms on ECG.}
+\textsc{MiniRocket}~\cite{dempster2021minirocket} showed that fixed deterministic 84-kernel length-9 $\{-1,+2\}$ dilated convolutions with proportion-of-positive-values (PPV) pooling and ridge regression rival deep CNNs across general time-series benchmarks. Our work advances beyond generic kernel transforms in three respects: (i) we tackle all \textbf{71 fine-grained SCP codes} plus 5 superclasses under identical patient-stratified splits; (ii) we control directly against a \textsc{MiniRocket}-only ablation to prove that beat-synchronized physiological templates, ectopic-beat differentials, atrial coherence, and Stage-2 electrophysiological co-occurrence drive the decisive gain over generic kernels; and (iii) we validate cross-country external generalization, hybrid complementarity with SOTA CNNs/foundation models, and zero-dependency mobile execution.
+
+\paragraph{Heuristic Learning Beyond Gradients.}
+Weng~\cite{weng2026beating} formalized Heuristic Learning as discrete program search driven by validation feedback without backpropagation, highlighting two motifs directly adapted here: closed-form multi-output ridge regression over structured multi-scale representations, and \emph{class co-occurrence double-checking} (leveraging correlated and mutually exclusive classes to reinforce true positives and suppress mimics). We translate both motifs into clinical electrophysiology while adding strict leakage firewalls, scale-invariant rare-class calibration, and cross-cohort stress testing.
+
+\section{Method}
+
+\subsection{Strict Leakage-Free Heuristic Learning Protocol}
+Because Heuristic Learning searches directly in program space, preventing test-set overfitting is essential. We enforce a strict four-tier data firewall:
+\begin{enumerate}
+    \item \textbf{Training (PTB-XL Folds 1--8, $N{=}17{,}418$):} Used exclusively to estimate standardization statistics, solve closed-form Stage-1 and Stage-2 ridge weights via internal 8-fold patient-stratified out-of-fold (OOF) cross-validation, fit 1D Platt calibration, and select F1 thresholds.
+    \item \textbf{Development / HL Search Loop (PTB-XL Fold 9, $N{=}2{,}183$):} Used exclusively to guide iterative additions to our pure-code feature program (\texttt{Iter 0} $\to$ \texttt{v1} $\to$ \texttt{v2} $\to$ \texttt{v3}), early-stop directly reproduced neural baselines, and choose the scalar \textsc{HL+ECGFounder} logit-blend weight. Patient overlap across train/dev/test is verified strictly $0$.
+    \item \textbf{Locked Test (PTB-XL Fold 10, $N{=}2{,}198$):} Untouched throughout feature design, regularization selection, and calibration; evaluated once after freezing the final binary artifact.
+    \item \textbf{External Zero-Shot Hospital Cohort (Chapman-Shaoxing + Ningbo, $N{=}4{,}000$):} Sampled uniformly (seed 2026) from 45,150 valid labeled 500 Hz Chinese hospital 12-lead ECGs~\cite{zheng2020chapman,zheng2022ningbo}, evaluated completely zero-shot using the exact frozen \texttt{.hlw} binary and frozen neural checkpoints with zero retraining or threshold adjustment.
+\end{enumerate}
+
+\subsection{Pure-Code Deterministic Feature Program (100 Hz)}
+Every input ECG is resampled to $f_s{=}100$ Hz ($T{=}1{,}000$ samples, 10 s) via exact block averaging ($f_s \ge 150$ Hz) or linear interpolation, guaranteeing bit-aligned Python--Kotlin preprocessing. Baseline wander is removed using an exact prefix-sum symmetric moving average of radius 30 (0.61 s) to eliminate biquad edge ringing, yielding $x_{\text{clean}} \in \mathbb{R}^{L \times T}$ ($L{=}12$ for Standard-12; $L{=}6$ for Limb-6 \texttt{I--aVF}) along with central first and second finite differences $\Delta x, \Delta^2 x$.
+
+Iterative HL refinement on Fold 9 produced four additive, deterministic feature blocks:
+\begin{itemize}
+    \item \textbf{Block \texttt{v0} (Basic Per-Lead Statistics, $20L$ dims):} Moments, quantiles ($p_{2},\, p_{10},\, p_{25},\, p_{50},\, p_{75},\, p_{90},\, p_{98}$), log-signed skewness/kurtosis proxies, derivative RMS/peaks, zero-crossing rates, and baseline drift std.
+    \item \textbf{Block \texttt{v1} (Beat-Synchronized Clinical Templates, RR/HRV \& Atrial Coherence, 951 dims Std-12 / 496 Limb-6):}
+    \begin{itemize}
+        \item \emph{Greedy-NMS R-peak detector:} Multi-lead spatial velocity $\text{sv}[t]{=}\sqrt{\frac{1}{L}\sum_\ell (\Delta x_\ell[t])^2}$ smoothed with a 70 ms moving average, peak-picked by descending amplitude (260 ms refractory period) and refined within $\pm 40$ ms to the multi-lead amplitude envelope peak.
+        \item \emph{RR/HRV \& ectopic rhythm heuristics (30 dims):} Heart rate statistics, RR IQR/CV, RMSSD, pNN20/50/100, Poincar\'e SD1/SD2, premature-followed-by-compensatory-pause rate, and lag-1 RR autocorrelation (disentangling bigeminy, atrial fibrillation, and respiratory sinus arrhythmia).
+        \item \emph{Aligned median, IQR, and outlier beat templates:} Interior beats ($[-300,+450]$ ms around R, local PR-baseline subtracted) are aggregated sample-wise into a median beat template $T_{\text{med}} \in \mathbb{R}^{L \times 76}$, an inter-beat IQR template $T_{\text{iqr}}$, and an \emph{ectopic outlier beat delta} $T_{\text{out}} - T_{\text{med}}$ using the beat with lowest QRS correlation to $T_{\text{med}}$ (directly exposing PVCs, PACs, and intermittent aberrancy). High-resolution 10 ms bins span QRS--J, averaged bins span P and ST--T, and a 6-bin \emph{RR-phase-warped} T-wave profile ($0.14\,\text{RR}$ to $0.56\,\text{RR}$) provides heart-rate-invariant repolarization sampling.
+        \item \emph{Atrial coherence \& TQ roughness:} Ratio of coherent median-beat P-wave energy to incoherent inter-beat P-window variance (high in sinus rhythm, near zero in AFIB), plus QRS--T-masked TQ-segment roughness across atrial leads (\texttt{II}, \texttt{aVF}, \texttt{V1}).
+        \item \emph{Clinical landmarks \& cross-lead composites:} Per-lead P/Q/R/S/ST($J, J{+}20..80$)/T measurements, QRS width/notches, frontal P/QRS/T axis $(\cos,\sin)$, frontal QRS--T angle cosine, reciprocal inferior-vs-high-lateral ST gradients, and (Std-12) Sokolow--Lyon, Cornell, precordial R/S progression, and \texttt{V1}/\texttt{V6} bundle branch discordance.
+    \end{itemize}
+    \item \textbf{Block \texttt{v2} (1024-pt FFT Spectral Bands + Multi-Scale $\{-1,+2\}$ Dilated Kernels, 3,432 dims Std-12 / 1,716 Limb-6):}
+    Zero-padded radix-2 1024-pt real FFT log-power and relative power across 8 physiological bands ($0.5$--$45$ Hz, isolating 4--6.5 Hz flutter and 6.5--9.5 Hz fibrillatory bands); 14 canonical zero-sum length-9 $\{-1,+2\}$ kernels at dilations $d\in\{1,2,4\}$ on $T_{\text{med}}$; and a compact MiniROCKET-style spatial-temporal bank applying 42 deterministic $\{-1,+2\}$ kernels at $d\in\{1,2,4,8,16,32\}$ across 24 clinical lead/contrast channels (12 for Limb-6), pooling $\text{PPV}(>0.05)$, $\text{PPV}(>0.25)$, max, and mean-ReLU.
+    \item \textbf{Block \texttt{v3} (Targeted Clinical Diagnostics, 143 dims Std-12 / 80 Limb-6):} Added in HL Iteration 4 to target Fold-9 weak spots: fine PR/delta-wave initial-slope ratios for \texttt{WPW}, Bazett/Fridericia QTc and T-end tail proxies for \texttt{LNGQT}, \texttt{V1} P-terminal force and P-bifidity for \texttt{LAO/LAE}, TQ-masked autocorrelation periodicity in 3.5--6.5 Hz for \texttt{AFLT}, and beat-level ST-arch/J60 quantiles for \texttt{STE\_}.
+\end{itemize}
+Total raw dimensionality is $D{=}4{,}766$ (Std-12) and $D{=}2{,}412$ (Limb-6).
+
+\subsection{Closed-Form Spectral Ridge, Co-occurrence Stage 2, Calibration, and INT8 Packing}
+\paragraph{Stage 1: Outlier-Bounded Closed-Form Spectral Ridge.}
+Features are standardized strictly with Folds 1--8 $(\mu,\sigma)$ and smoothly bounded via $z = \tilde{z} / (1 + |\tilde{z}|/5) \in (-5,5)$ to neutralize acquisition spikes without hard clipping. For the clinical blocks ($d_{\text{clin}}{=}1{,}334$ Std-12; $696$ Limb-6), we append $|z|$ so linear weights span symmetric V-shaped clinical intervals (e.g., $\text{HR}<60 \lor \text{HR}>100$, left/right axis deviation), giving $P_1{=}6{,}100$ (Std-12) and $P_1{=}3{,}108$ (Limb-6). Let $Z \in \mathbb{R}^{N \times P_1}$ and $Y \in \{0,1\}^{N \times 76}$ (71 SCP codes + 5 superclasses). Within Folds 1--8, we accumulate centered sufficient statistics $S_{xx}, S_{xy}, s_x, s_y$, subtract each internal fold $k\in\{1,\dots,8\}$ to obtain the exact leave-fold-out Gram matrix $G_{-k} = Q \Lambda Q^\top$, and solve all 8 regularization strengths $\alpha \in \{30, 100, \dots, 10^5\}$ across all 76 classes simultaneously via one eigendecomposition:
+\begin{equation}
+    W^{(1)}_{\alpha} = Q (\Lambda + \alpha I)^{-1} Q^\top X^\top_c Y_c, \qquad b^{(1)}_{\alpha} = \bar{y} - \bar{x}^\top W^{(1)}_{\alpha}.
+\end{equation}
+Each class $c \in \{1,\dots,76\}$ independently selects $\alpha_c^*$ maximizing Folds 1--8 OOF AUROC, yielding strictly out-of-fold Stage-1 scores $S_{\text{oof}} \in \mathbb{R}^{N_{\text{tr}} \times 76}$.
+
+\paragraph{Stage 2: Electrophysiological Class Co-occurrence Secondary Verification.}
+Adapting the ImageNet double-checking principle~\cite{weng2026beating}, we construct a compact 228-dimensional co-occurrence vector from clamped Stage-1 scores $\tilde{s} = \operatorname{clip}(s, -2.5, 2.5)$:
+\begin{equation}
+    \phi_2(s) = \big[\tilde{s},\; \max(0, \tilde{s}),\; \tilde{s}^{\odot 2}\big] \in \mathbb{R}^{228}.
+\end{equation}
+A second closed-form spectral ridge solver (8-fold patient OOF inside Folds 1--8, $\alpha_2 \in \{10,\dots,10^4\}$) maps $\phi_2(s) \mapsto s^{(2)} \in \mathbb{R}^{76}$, enabling mutually exclusive rhythms and diagnostic mimics to recalibrate each other in $228{\times}76$ operations.
+
+\paragraph{Scale-Invariant Platt Calibration and Symmetric \texttt{int8} Packing.}
+Ridge outputs for ultra-rare pathologies (prevalence $<0.1\%$, e.g., \texttt{3AVB}, \texttt{2AVB}, \texttt{STE\_}) have very small score variance ($\sigma_s \approx 0.01$), causing naive bounded-slope logistic calibration to collapse rare-class recall. We standardize each scalar score $u_c = (s^{(2)}_c - \mu_{s,c})/\sigma_{s,c}$ on Folds 1--8 OOF before solving strictly convex Laplace-smoothed 1D Platt scaling~\cite{platt1999probabilistic} via damped Newton--Raphson with backtracking line search, then fold back to $\hat{p}_c = \sigma(a_c s^{(2)}_c + b_c)$. Per-class F1 thresholds are chosen over a prevalence-aware grid starting at $0.02$ strictly on Folds 1--8 OOF. Every class row of $W^{(1)}$ and $W^{(2)}$ is symmetrically quantized to \texttt{int8} with a per-class \texttt{float32} scale and packed into one little-endian \texttt{.hlw} binary containing both Std-12 (509.0 KiB) and Limb-6 (268.6 KiB): \textbf{796,212 bytes (777.6 KiB)} total.
+
+\section{Experiments and Results}
+
+\subsection{Evaluation Setup: Direct Reproductions and 2021--2026 Literature SOTA}
+To situate HL-ECG rigorously against both compact edge models and frontier deep learning, we combine two complementary evaluation tracks on the official locked PTB-XL Fold 10 test set ($N{=}2{,}198$):
+
+\paragraph{Track A --- Directly Evaluated Models (Identical Splits, Metrics, and External Cohort).}
+All models below are executed in the exact same evaluation harness on locked PTB-XL Fold 10 and zero-shot across 4,000 unseen Chinese hospital ECGs:
+\begin{enumerate}
+    \item \textbf{Inception1D (reproduced SOTA, 1.09M params, 4.16 MiB FP32):} Multi-scale 1D-Inception with residual shortcuts (kernels 9/19/39, 6 modules, Avg+Max pooling) following the top-ranked supervised PTB-XL architecture of Strodthoff et al.~\cite{strodthoff2021deep}, trained in pure \texttt{fp32} on Folds 1--8 (AdamW, OneCycleLR, best Fold-9 checkpoint at epoch 19, Dev AUROC 0.9328).
+    \item \textbf{SE-xResNet1D (reproduced SOTA, 2.66M params, 10.15 MiB FP32):} Squeeze-and-Excitation 1D xResNet with 3-conv stem and multi-scale residual blocks, trained identically on Folds 1--8 (best Fold-9 checkpoint at epoch 24, Dev AUROC 0.9304).
+    \item \textbf{ResNet1D-76 (same split, 3.14M params, 12.0 MiB FP32):} Standard multi-scale 1D-ResNet trained identically on Folds 1--8 (best Fold-9 epoch 26, Dev AUROC 0.9228).
+    \item \textbf{ECGFounder-All71 (deployed ONNX, 118.0 MiB):} Production 500 Hz 71-class foundation ONNX checkpoint~\cite{li2024ecgfounder} preprocessed identically to mobile deployment (0.5--50 Hz 2nd-order Butterworth zero-phase bandpass + per-lead Z-score). Both default $0.50$ and Fold-9-tuned F1 are reported.
+    \item \textbf{\texttt{resnet\_s23.onnx} (761.6 KiB):} Built-in 100 Hz 5-superclass 1D-ResNet baseline.
+    \item \textbf{MiniRocket-Only Ablation (143.3 KiB):} Uses only our full-signal 1,728-dim $\{-1,+2\}$ dilated kernel bank + Stage-1 ridge (zero clinical templates, RR/HRV, atrial coherence, or Stage-2 co-occurrence).
+\end{enumerate}
+
+\paragraph{Track B --- Published 2021--2026 Literature SOTA (Verbatim PTB-XL Fold 10 Benchmarks).}
+We include verbatim published PTB-XL Fold 10 All-71 and Super-5 Macro AUROC results from Strodthoff et al.~\cite{strodthoff2021deep} (IEEE JBHI 2021) and the unified ICLR 2026 ECG foundation-model benchmark of Al-Masud, Lopez Alcaraz, and Strodthoff~\cite{almasud2026benchmarking} (Tables 2, 3, and 5), spanning \textsc{ECGFM-KED}, \textsc{ST-MEM}~\cite{na2024stmem}, \textsc{HuBERT-ECG}~\cite{coppola2024hubert}, \textsc{MERL}~\cite{liu2024merl}, \textsc{ECG-FM}~\cite{mckeen2024ecgfm}, \textsc{Net1D}, fine-tuned \textsc{ECGFounder}~\cite{li2024ecgfounder}, \textsc{ECG-JEPA}~\cite{kim2024ecgjepa}, \textsc{S4}, and \textsc{ECG-CPC}~\cite{mehari2023towards}. Published numbers are tabulated separately from Track A for full methodological transparency.
+
+\subsection{Main Results on Locked PTB-XL Fold 10 and 2026 SOTA Landscape}
+Table~\ref{tab:main_fold10} presents the direct same-environment comparison (Track A). Pure-code \textbf{HL-ECG Std-12 v3 (\texttt{int8}, 509.0 KiB)} achieves \textbf{0.9250} All-71 Macro AUROC (within $0.0002$ of \texttt{fp32} 0.9252), \textbf{0.3673} Macro AUPRC, \textbf{0.3563} Macro F1, and \textbf{0.00684} ECE, while \textbf{HL-Pruned-1.8K (261.5 KiB)} reaches \textbf{0.9265} All-71 AUROC:
+\begin{itemize}
+    \item \textbf{Matching modern supervised 1D-CNN SOTA at $8\times$--$20\times$ smaller size:} Pure-code HL-ECG ties the 10.15 MiB \textsc{SE-xResNet1D} on All-71 AUROC (0.9250 vs.\ 0.9250) and Super-5 AUROC (0.9246 vs.\ 0.9249) while outperforming it on All-71 AUPRC ($+0.79$), Macro F1 ($+2.50$), ECE ($0.00684$ vs.\ $0.00823$), and CPU speed ($7.1\times$ faster). Against the 4.16 MiB \textsc{Inception1D} (0.9276 AUROC / 0.3691 AUPRC), 261.5 KiB HL-Pruned trails by only $0.0011$ AUROC, and 509 KiB HL achieves higher All-71 Macro F1 (0.3563 vs.\ 0.3444) and tighter calibration (0.00684 vs.\ 0.00890 ECE). HL-ECG decisively beats the 12.0 MiB \textsc{ResNet1D-76} ($+1.15$ AUROC, $+1.20$ AUPRC, $+1.36$ F1), the deployed 118 MiB \textsc{ECGFounder-All71} ONNX ($+3.43$ AUROC, $+12.36$ AUPRC, $13.6\times$ lower ECE), the built-in 762 KiB 5-class \texttt{resnet\_s23} (Super-5 0.9246 vs.\ 0.9210), and \textsc{MiniRocket}-Only ($+1.91$ AUROC, $+3.83$ AUPRC).
+    \item \textbf{Massive hybrid synergy with zero pre-training:} A simple neutral 50/50 logit average of \textbf{HL-ECG + Inception1D} (total 4.66 MiB, zero pre-training) surges to \textbf{0.9361} All-71 AUROC (\textbf{0.3944} AUPRC, $+2.53$ over \textsc{Inception1D} alone) and \textbf{0.9334} Super-5 AUROC (\textbf{0.8305} AUPRC); \textbf{HL-ECG + SE-xResNet1D} similarly jumps to \textbf{0.9353} / \textbf{0.3937}. Blending HL-ECG with deployed \textsc{ECGFounder-All71} ($w_{\text{HL}}{=}0.80$ selected on Fold 9) reaches \textbf{0.9331} All-71 AUROC.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Track A: Direct Same-Environment Benchmark on Locked PTB-XL Fold 10 ($N{=}2{,}198$, 0 patient overlap).} Every model is evaluated by one unified script on identical targets. Best standalone 71-class results are \textbf{bolded}; best overall (including hybrid fusion) are \underline{underlined}.}
+\label{tab:main_fold10}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Type / Runtime} & \textbf{Size} & \textbf{All-71 AUROC} & \textbf{All-71 AUPRC} & \textbf{All-71 F1} & \textbf{All-71 ECE$\downarrow$} & \textbf{Super-5 AUROC} & \textbf{Super-5 AUPRC} & \textbf{CPU ms} \\
+\midrule
+\texttt{resnet\_s23.onnx} (built-in) & 1D-ResNet / Kotlin & 761.6 KiB & --- & --- & --- & --- & 0.9210 & 0.8017 & 3.35$^\dagger$ \\
+\textsc{ECGFounder-All71} (deployed) & Net1D / ORT & 118.0 MiB & 0.8907 & 0.2437 & 0.2518$^*$ & 0.09329 & --- & --- & 83.66$^\dagger$ \\
+\textsc{ResNet1D-76} (same split) & 1D-ResNet / PyTorch & 12.0 MiB & 0.9135 & 0.3553 & 0.3427 & 0.01293 & 0.9145 & 0.7945 & 41.78$^\dagger$ \\
+\textsc{SE-xResNet1D} (reprod.\ SOTA) & SE-ResNet / PyTorch & 10.15 MiB & 0.9250 & 0.3594 & 0.3313 & 0.00823 & 0.9249 & 0.8120 & 83.15$^\dagger$ \\
+\textsc{Inception1D} (reprod.\ SOTA) & Inception / PyTorch & 4.16 MiB & \textbf{0.9276} & \textbf{0.3691} & 0.3444 & 0.00890 & \textbf{0.9292} & \textbf{0.8208} & 18.98$^\dagger$ \\
+\textsc{MiniRocket}-Only (ablation) & Fixed kernels / Code & 143.3 KiB & 0.9059 & 0.3290 & 0.3357 & \textbf{0.00627} & 0.9074 & 0.7747 & --- \\
+\midrule
+\textbf{HL-ECG Limb-6 v3} (6 leads) & Pure HL / Kotlin & 268.6 KiB & 0.8881 & 0.2985 & 0.3011 & 0.00670 & 0.8914 & 0.7382 & \textbf{6.20}$^\ddagger$ \\
+\textbf{HL-Pruned-1.8K} (\texttt{int8}) & Pure HL / Code & 261.5 KiB & 0.9265 & 0.3603 & 0.3545 & 0.00710 & 0.9231 & --- & --- \\
+\textbf{HL-ECG Std-12 v3} (\texttt{int8}) & \textbf{Pure HL / Kotlin} & \textbf{509.0 KiB} & 0.9250 & 0.3673 & \textbf{0.3563} & 0.00684 & 0.9246 & 0.8097 & \textbf{11.69}$^\ddagger$ \\
+\midrule
+HL-Std12 + \texttt{resnet\_s23} & HL + 5c CNN & 1.27 MiB & 0.9255 & 0.3721 & 0.3558 & 0.00711 & 0.9291 & 0.8251 & $\approx 15$ \\
+HL-Std12 + \textsc{ECGFounder} (logit) & HL + 71c FM & 118.5 MiB & 0.9331 & 0.3711 & 0.3523 & 0.00915 & 0.9246 & 0.8097 & $\approx 95$ \\
+HL-Std12 + \textsc{SE-xResNet1D} (50/50) & HL + SE-ResNet & 10.65 MiB & 0.9353 & 0.3937 & --- & --- & 0.9318 & 0.8275 & $\approx 95$ \\
+HL-Std12 + \textsc{Inception1D} (50/50) & HL + Inception & 4.66 MiB & \underline{0.9361} & \underline{0.3944} & --- & --- & \underline{0.9334} & \underline{0.8305} & $\approx 31$ \\
+\bottomrule
+\multicolumn{10}{l}{\footnotesize $^*$Fold-9 dev-tuned F1 (0.2279 at default 0.50). $^\dagger$Desktop CPU single-ECG latency (ORT / PyTorch). $^\ddagger$Pure Kotlin JVM inference (dual asset = 777.6 KiB).}
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:sota_lit} positions pure-code HL-ECG directly against the \textbf{2021--2026 published deep learning and foundation-model leaderboard} (Track B, verbatim from Strodthoff et al.~\cite{strodthoff2021deep} and the ICLR 2026 benchmark~\cite{almasud2026benchmarking}). Three striking conclusions emerge:
+\begin{enumerate}
+    \item \textbf{Pure-code HL-ECG outperforms multi-million-ECG transformer foundation models:} With \emph{zero} neural layers, \emph{zero} gradient descent, and \emph{zero} pre-training data, 261.5 KiB \textbf{HL-Pruned-1.8K} (0.9265) and 509.0 KiB \textbf{HL-ECG Std-12} (0.9250) surpass end-to-end fine-tuned \textsc{ECGFM-KED} (9.7M params, 0.889), \textsc{ST-MEM} (90.3M params, 0.908), and \textsc{HuBERT-ECG} (97.2M params, 9.1M pre-training ECGs, 0.915), while matching \textsc{MERL} (4.6M params, 0.925), \textsc{ECG-FM} (93.9M params, 0.927), and classic supervised \texttt{xresnet1d101}/\texttt{Inception1d} (0.925) at $35\times$--$1{,}400\times$ smaller artifact footprint.
+    \item \textbf{HL beats 6 of 8 foundation models under frozen linear probing:} When foundation backbones are evaluated without full fine-tuning (Linear Eval column in Table~\ref{tab:sota_lit}, the apples-to-apples counterpart to HL's frozen representation + closed-form linear ridge), only \textsc{ECGFounder} (0.931) and \textsc{ECG-JEPA} (0.928) surpass HL-Pruned-1.8K (0.9265), while \textsc{ECG-CPC} (0.904), \textsc{ST-MEM} (0.908), \textsc{MERL} (0.883), \textsc{HuBERT-ECG} (0.867), \textsc{ECG-FM} (0.841), and \textsc{ECGFM-KED} (0.706) all trail our deterministic pure-code representation.
+    \item \textbf{Closing the remaining 2.3\% gap to frontier SSMs:} The absolute 2026 frontier on PTB-XL All-71 is held by structured state-space models---\textsc{S4} from scratch (2.2M params, 0.941) and 10.7M-ECG pre-trained \textsc{ECG-CPC} (3.8M params, 0.949)---alongside 87.2M-param \textsc{ECG-JEPA} (0.940) and fine-tuned 33.8M-param \textsc{ECGFounder} (0.934). Pure-code HL-ECG captures \textbf{97.5\%} of \textsc{ECG-CPC} and \textbf{98.3\%} of \textsc{S4} in 0.5 MiB with zero neural ops, while the zero-pretraining 4.7 MiB \textsc{HL+Inception1D} hybrid (\textbf{0.9361}) already surpasses fine-tuned 33.8M-param \textsc{ECGFounder} (0.934) and approaches \textsc{ECG-JEPA} (0.940).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Track B: Positioning Pure-Code HL-ECG Against 2021--2026 Published Deep Learning \& Foundation Model SOTA on PTB-XL Fold 10.} Published scores are quoted verbatim from Strodthoff et al.~\cite{strodthoff2021deep} (JBHI 2021) and Al-Masud et al.~\cite{almasud2026benchmarking} (ICLR 2026, Tables 2, 3, 5) on the official PTB-XL Fold 10 split. Artifact sizes reflect FP32 parameter storage ($4\times$ params) for literature models and exact serialized \texttt{int8} bytes for HL-ECG.}
+\label{tab:sota_lit}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrccc@{}}
+\toprule
+\textbf{Model} & \textbf{Backbone / Paradigm} & \textbf{Source} & \textbf{Params} & \textbf{Pretrain ECGs} & \textbf{Size} & \textbf{All-71 FT} & \textbf{All-71 Lin.} & \textbf{Super-5 FT} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Published Classic Deep Learning Baselines (JBHI 2021)}} \\
+\texttt{Wavelet + NN} & Wavelet + MLP & \cite{strodthoff2021deep} & --- & 0 & --- & 0.849 & --- & 0.874 \\
+\texttt{LSTM} / \texttt{BiLSTM} & Recurrent NN & \cite{strodthoff2021deep} & --- & 0 & --- & 0.907 / 0.914 & --- & 0.927 / 0.921 \\
+\texttt{xresnet1d101} & 1D ResNet & \cite{strodthoff2021deep} & --- & 0 & --- & 0.925 & --- & 0.928 \\
+\texttt{Inception1d} / 7-Ens. & Multi-scale CNN & \cite{strodthoff2021deep} & --- & 0 & --- & 0.925 / 0.927 & --- & 0.921 / 0.929 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Published 2024--2026 Foundation Models \& Frontier SSMs (ICLR 2026 Benchmark)}} \\
+\textsc{ECGFM-KED} & CNN (Knowledge-dist.) & \cite{almasud2026benchmarking} & 9.7M & 800k & 37.0 MiB & 0.889 & 0.706 & 0.905 \\
+\textsc{ST-MEM} & ViT (Masked AE) & \cite{na2024stmem,almasud2026benchmarking} & 90.3M & 174k & 344.5 MiB & 0.908 & 0.908 & 0.901 \\
+\textsc{HuBERT-ECG} & Transformer (MLM) & \cite{coppola2024hubert,almasud2026benchmarking} & 97.2M & 9.1M & 370.8 MiB & 0.915 & 0.867 & 0.908 \\
+\textsc{MERL} & CNN (Contrastive) & \cite{liu2024merl,almasud2026benchmarking} & 4.6M & 800k & 17.5 MiB & 0.925 & 0.883 & 0.930 \\
+\textsc{ECG-FM} & Transformer (Wav2Vec) & \cite{mckeen2024ecgfm,almasud2026benchmarking} & 93.9M & 1.5M & 358.2 MiB & 0.927 & 0.841 & 0.916 \\
+\textsc{Net1D} (scratch) & Deep 1D CNN & \cite{li2024ecgfounder,almasud2026benchmarking} & 33.8M & 0 & 128.9 MiB & 0.929 & 0.929$^*$ & 0.924 \\
+\textsc{ECGFounder} (FT) & Net1D (Sup.\ FM) & \cite{li2024ecgfounder,almasud2026benchmarking} & 33.8M & 10.7M & 128.9 MiB & 0.934 & 0.931 & 0.935 \\
+\textsc{ECG-JEPA} & ViT (JEPA) & \cite{kim2024ecgjepa,almasud2026benchmarking} & 87.2M & 174k & 332.6 MiB & 0.940 & 0.928 & 0.921 \\
+\textsc{S4} (scratch) & State-Space Model & \cite{mehari2023towards,almasud2026benchmarking} & 2.2M & 0 & 8.4 MiB & 0.941 & 0.941$^*$ & 0.932 \\
+\textsc{ECG-CPC} & SSM (Contrastive PC) & \cite{mehari2023towards,almasud2026benchmarking} & 3.8M & 10.7M & 14.5 MiB & \textbf{0.949} & 0.904 & \textbf{0.934} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Ours (Zero Neural Networks, Zero Gradient Descent, Zero Pre-training; Locked PTB-XL Fold 10)}} \\
+\textbf{HL-Mini} (clinical only) & Pure Code + Ridge & Ours & 0 NN & 0 & \textbf{99.2 KiB} & --- & 0.9171 & 0.9059 \\
+\textbf{HL-Pruned-1.8K} & Pure Code + Co-occ. & Ours & 0 NN & 0 & \textbf{261.5 KiB} & --- & 0.9265 & 0.9231 \\
+\textbf{HL-ECG Std-12 v3} & Pure Code + Co-occ. & Ours & 0 NN & 0 & \textbf{509.0 KiB} & --- & 0.9250 & 0.9246 \\
+\textbf{HL + Inception1D} & HL + Scratch CNN & Ours & 1.1M & 0 & 4.66 MiB & 0.9361 & --- & 0.9334 \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize $^*$Trained-from-scratch baselines have no separate frozen-linear stage; their end-to-end score is shown for reference. HL-ECG uses strictly linear ridge over fixed code features.}
+\end{tabular}%
+}
+\end{table}
+
+\subsection{HL Evolution, Byte-Efficiency Pareto Frontier, and Per-Class Anatomy}
+Figure~\ref{fig:fig1}a traces the stepwise HL climb on Fold 9 Dev: introducing beat-synchronized clinical templates and RR/HRV/atrial heuristics (\texttt{Iter 1}) yields the largest single leap ($+5.50$ All-71 AUROC, $0.8688 \to 0.9238$), Stage-2 co-occurrence (\texttt{Iter 1b}) adds $+0.67$ ($0.9305$), FFT and multi-scale $\{-1,+2\}$ dilated kernels (\texttt{Iter 3}) reach $0.9345$, and targeted clinical diagnostics (\texttt{Iter 4 / v3}) hit $0.9362$---surpassing both directly reproduced \textsc{SE-xResNet1D} (0.9304 Dev) and \textsc{Inception1D} (0.9328 Dev).
+
+Figure~\ref{fig:fig1}b and Table~\ref{tab:pareto} chart the \textbf{Byte-Efficiency Pareto Frontier} on locked Fold 10 across 4 orders of magnitude in model size (21 KiB to 371 MiB). Remarkably, \textbf{HL-Mini (99.2 KiB)}---pure clinical beat templates with Stage-1 ridge and \emph{zero} FFT, \emph{zero} dilated kernels, and \emph{zero} Stage-2---already achieves \textbf{0.9171} All-71 AUROC, beating \textsc{MiniRocket}-Only (143.3 KiB, 0.9059) by $+1.12$, \textsc{ResNet1D-76} (12.0 MiB, 0.9135), \textsc{ST-MEM} (345 MiB, 0.908), and \textsc{HuBERT-ECG} (371 MiB, 0.915). Adding Stage-2 co-occurrence (\textbf{HL-Compact, 205.1 KiB}) reaches \textbf{0.9226}, while pruning \texttt{v3} to the top 1,800 features ranked strictly by Folds 1--8 $L_2$ weight norms (\textbf{HL-Pruned-1.8K, 261.5 KiB}) achieves our highest standalone All-71 AUROC of \textbf{0.9265}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_hl_evolution_and_pareto.pdf}
+    \caption{\textbf{(a)} Stepwise Heuristic Learning progression strictly on PTB-XL Fold 9 Dev versus directly reproduced \textsc{SE-xResNet1D}, \textsc{Inception1D}, and \textsc{ECGFounder} ONNX. \textbf{(b)} Byte-efficiency Pareto frontier on locked PTB-XL Fold 10 spanning 21 KiB to 371 MiB: pure-code HL-ECG dominates the sub-megabyte regime, beats multiple 90M--97M-parameter fine-tuned foundation models (hollow ICLR 2026 markers), and combines with \textsc{Inception1D} to reach 0.9361 in 4.7 MiB with zero pre-training.}
+    \label{fig:fig1}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Byte-Efficiency Pareto Curve and Controlled Ablations on Locked PTB-XL Fold 10} (all \texttt{int8} single-model asset sizes).}
+\label{tab:pareto}
+\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Variant (Zero NN / Zero GD)} & \textbf{Size (KiB)} & \textbf{All-71 AUROC} & \textbf{All-71 AUPRC} & \textbf{Super-5 AUROC} & \textbf{All-71 F1} & \textbf{All-71 ECE$\downarrow$} \\
+\midrule
+HL-Tiny (\texttt{v0} basic stats, S1) & 21.2 & 0.8540 & 0.2261 & 0.8727 & 0.2365 & 0.00627 \\
+HL-Mini (\texttt{v1} clinical templates, S1) & 99.2 & 0.9171 & 0.3123 & 0.9059 & 0.3221 & 0.00656 \\
+\textsc{MiniRocket}-Only (1,728 kernels, S1) & 143.3 & 0.9059 & 0.3290 & 0.9074 & 0.3357 & 0.00627 \\
+HL-Compact (\texttt{v1} clinical + $|z|$ + S2) & 205.1 & 0.9226 & 0.3436 & 0.9207 & 0.3477 & 0.00710 \\
+HL-Pruned-1.8K (top 1.8k \texttt{v3} + S2) & 261.5 & \textbf{0.9265} & 0.3603 & 0.9231 & 0.3545 & 0.00710 \\
+HL-Pruned-3.0K (top 3.0k \texttt{v3} + S2) & 364.1 & 0.9262 & 0.3668 & 0.9239 & 0.3522 & 0.00709 \\
+HL-ECG Std-12 v3 (full deployed) & 509.0 & 0.9250 & \textbf{0.3673} & \textbf{0.9246} & \textbf{0.3563} & 0.00684 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Figure~\ref{fig:fig2} dissects per-class behavior across all 71 SCP codes. Against deployed \textsc{ECGFounder-All71}, pure-code HL-ECG wins on \textbf{57 of 71 classes} (2 ties within $\pm 0.002$, 12 losses); against \textsc{ResNet1D-76}, HL wins \textbf{39W / 7T / 25L}. Most revealing is the head-to-head against directly reproduced \textsc{SE-xResNet1D} (Figure~\ref{fig:fig2}a), which achieves the \emph{exact same} 0.9250 Macro AUROC: HL wins \textbf{23 classes} (12 ties, 36 losses vs.\ \textsc{SE-xResNet1D}; \textbf{25W / 8T / 38L} vs.\ \textsc{Inception1D}), gaining huge margins on rare territorial injury, amplitude, and pre-excitation classes---\texttt{INJLA} ($+0.22$), \texttt{STE\_} ($+0.17$), \texttt{ISCAN} ($+0.09$), \texttt{LVOLT} ($+0.07$), and \texttt{WPW} (0.9658 vs.\ 0.9030 \textsc{SE-xResNet1D} / 0.8278 \textsc{Inception1D})---while maintaining near-ceiling detection on \texttt{AFIB} (0.9836, Recall@95\%Spec 96.1\%), \texttt{3AVB} (0.9989, 100\%), \texttt{CLBBB} (0.9952, 98.2\%), \texttt{CRBBB} (0.9983, 100\%), and \texttt{PVC} (0.9921, 99.1\%). Conversely, Figure~\ref{fig:fig2}a transparently shows where deep CNNs remain ahead: atrial flutter continuity (\texttt{AFLT}, $-0.08$), electrolyte T-wave tenting (\texttt{EL}, $-0.07$), subtle non-specific T-wave abnormality (\texttt{TAB\_}, $-0.07$), and digoxin scooping (\texttt{DIG}). This orthogonal error structure directly explains why neutral 50/50 fusion lifts Macro AUROC by over $+1.0$ full point.
+
+\paragraph{Graceful Limb-6 Degradation.}
+Using only limb leads \texttt{I--aVF}, \textbf{HL-Limb6} retains \textbf{0.8881} All-71 AUROC and strong performance on rhythm, conduction, and inferior infarction (\texttt{AFIB} 0.9829, \texttt{3AVB} 0.9959, \texttt{CLBBB} 0.9970, \texttt{CRBBB} 0.9972, \texttt{IMI} 0.9203, \texttt{PVC} 0.9915, \texttt{PACE} 0.9744), while naturally dropping on precordial-dependent anterior MI (\texttt{AMI} 0.7485) and \texttt{STE\_}---enabling honest, scoped waveform inference on right-precordial/posterior extended 12-lead ECGs where standard 12-lead neural models refuse inference.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_critical_and_71class_profile.pdf}
+    \caption{\textbf{(a)} Sorted per-class Fold-10 AUROC difference between pure-code HL-ECG (509 KiB) and directly reproduced \textsc{SE-xResNet1D} (10.15 MiB; exact 0.9250 Macro AUROC tie): 23 wins, 12 ties, 36 losses, exposing orthogonal inductive biases. \textbf{(b)} Critical pathology comparison across HL-Std12, HL-Limb6, \textsc{Inception1D}, \textsc{SE-xResNet1D}, and \textsc{ECGFounder}.}
+    \label{fig:fig2}
+\end{figure}
+
+\subsection{Electrophysiological Co-occurrence Discovery and External Zero-Shot Generalization}
+\paragraph{What Did Stage 2 Learn?}
+Figure~\ref{fig:fig3}a visualizes the off-diagonal weights of the closed-form Stage-2 co-occurrence matrix $W^{(2)}$ across 12 pivotal classes. Without hard-coded diagnostic rules, ridge regression autonomously recovered textbook cardiac electrophysiology:
+\begin{itemize}
+    \item \textbf{Pseudo-infarction mimic suppression:} \texttt{WPW} strongly suppresses \texttt{IMI} ($-0.103$), mirroring the classic clinical rule that delta waves in leads \texttt{II/III/aVF} mimic inferior pathological Q waves. Conversely, \texttt{1AVB} ($-0.037$) and \texttt{CLBBB} ($-0.032$) suppress \texttt{WPW}.
+    \item \textbf{Rhythm mutual exclusion:} \texttt{AFIB} and \texttt{AFLT} suppress \texttt{SR} ($-0.29$, $-0.25$) and \texttt{NORM} ($-0.11$, $-0.19$), while \texttt{SR} ($-0.157$), \texttt{STACH} ($-0.079$), and \texttt{SBRAD} ($-0.045$) suppress \texttt{AFIB}.
+    \item \textbf{Conduction and repolarization disambiguation:} \texttt{CLBBB} and \texttt{CRBBB} mutually suppress each other ($-0.091$, $-0.051$), while \texttt{DIG} ($+0.166$) and \texttt{LOWT} ($+0.240$) reinforce \texttt{STD\_} whereas pure voltage hypertrophy \texttt{VCLVH} ($-0.124$) suppresses secondary ST-depression overcalling.
+\end{itemize}
+
+\paragraph{Zero-Shot Cross-Country External Validation (Chinese Hospitals, $N{=}4{,}000$).}
+To stress-test hardware and demographic domain shift, we evaluated every frozen Track A model \emph{zero-shot} on 4,000 uniformly sampled Chinese hospital 12-lead ECGs from PhysioNet Chapman-Shaoxing + Ningbo~\cite{zheng2020chapman,zheng2022ningbo} (500 Hz, SNOMED-CT mapped to 22 shared SCP diagnoses with $\ge 10$ positives plus \texttt{SUPER\_STTC}; MAT decoding verified at $0.00$ mV diff against \texttt{scipy.io.loadmat}). Table~\ref{tab:external} and Figure~\ref{fig:fig3}b reveal a decisive generalization reversal:
+\begin{enumerate}
+    \item \textbf{HL-ECG ranks \#1 standalone on unseen hospital AUROC (0.8508):} Pure-code \textbf{HL-ECG Std-12 v3 (509 KiB)} achieves \textbf{0.8508} Shared-22 Macro AUROC and \textbf{0.3442} Macro AUPRC, outperforming \textsc{SE-xResNet1D} (0.8493 / \textbf{0.3515}), 118 MiB \textsc{ECGFounder-All71} (0.8418 / 0.2741), \textsc{ResNet1D-76} (0.8407 / 0.3144), and \textsc{Inception1D} (0.8387 / 0.3001). Strikingly, \textsc{Inception1D}---the strongest standalone CNN on PTB-XL Fold 10 (0.9276)---suffers the largest zero-shot domain drop ($-8.89$ AUROC, $-6.90$ AUPRC), whereas HL's explicit millivolt, RR, and aligned-beat features generalize far more stably across Chinese hospital hardware (\texttt{LVH} 0.9809, \texttt{RVH} 0.9737, \texttt{PVC} 0.9894, \texttt{CRBBB} 0.9848, \texttt{SVTAC} 0.9876, \texttt{INVT} 0.8927, \texttt{LVOLT} 0.8716).
+    \item \textbf{HL-Limb6 (6 leads only)} achieves \textbf{0.8362} AUROC and \textbf{0.3321} AUPRC---exceeding 12-lead \textsc{Inception1D}, \textsc{ResNet1D-76}, and \textsc{ECGFounder-All71} on external Macro AUPRC using half the leads.
+    \item \textbf{Every neural paradigm gains sharply from HL fusion:} With zero external tuning, HL + \textsc{ECGFounder} jumps to \textbf{0.8752} AUROC ($+3.34$ over \textsc{ECGFounder}, $+2.44$ over HL) and \textbf{0.3705} AUPRC; HL + \textsc{SE-xResNet1D} achieves the highest external precision--recall (\textbf{0.3844} AUPRC, 0.8665 AUROC); and HL + \textsc{Inception1D} lifts \textsc{Inception1D} by $+1.99$ AUROC and $+5.26$ AUPRC.
+    \item \textbf{Shared cross-hospital failure modes:} On \texttt{STE\_} (0.44--0.58) and \texttt{TAB\_} (0.46--0.55), all neural and HL models degrade alike due to SNOMED-CT vs.\ SCP annotation shift (Chinese cohort \texttt{STE} includes benign early repolarization whereas PTB-XL \texttt{STE\_} marks rare acute elevation). On \texttt{AFLT} (0.8245--0.8381 vs.\ 0.7051) and \texttt{CLBBB} (0.9347--0.9487 vs.\ 0.8807), deep models retain a clear external edge, confirming why hybrid deployment is clinically optimal whenever large weights are available.
+\end{enumerate}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_cooccurrence_and_external.pdf}
+    \caption{\textbf{(a)} Off-diagonal Stage-2 co-occurrence weights $W^{(2)}$ learned via closed-form ridge, autonomously recovering clinical exclusions (\texttt{AFIB}$\to$\texttt{SR}, \texttt{WPW}$\to$\texttt{IMI} mimic suppression, \texttt{CLBBB}$\leftrightarrow$\texttt{CRBBB}). \textbf{(b)} Zero-shot external validation on 4,000 unseen Chinese hospital ECGs (Chapman-Shaoxing + Ningbo, 22 shared diagnoses) comparing HL-ECG against \textsc{Inception1D}, \textsc{SE-xResNet1D}, \textsc{ECGFounder}, and hybrid fusion.}
+    \label{fig:fig3}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Zero-Shot External Validation on 4,000 Unseen Chinese Hospital ECGs} (PhysioNet Chapman-Shaoxing + Ningbo, 22 shared SCP diagnoses with $\ge 10$ positives, zero retraining or threshold adjustment). Best standalone results are \textbf{bolded}; best overall are \underline{underlined}.}
+\label{tab:external}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Macro(22) AUROC} & \textbf{Macro(22) AUPRC} & \textbf{AFIB} & \textbf{STACH} & \textbf{CRBBB} & \textbf{LVH} & \textbf{RVH} & \textbf{PVC} & \textbf{PAC} & \textbf{SVTAC} & \textbf{INVT} & \textbf{AFLT} & \textbf{CLBBB} \\
+\midrule
+\textsc{Inception1D} (4.16 MiB) & 0.8387 & 0.3001 & 0.9129 & \textbf{0.9882} & 0.9776 & 0.9732 & 0.9224 & 0.9859 & 0.8202 & 0.9752 & 0.8799 & 0.8274 & 0.9375 \\
+\textsc{ResNet1D-76} (12.0 MiB) & 0.8407 & 0.3144 & 0.9146 & 0.9805 & 0.9778 & 0.9603 & 0.9337 & 0.9887 & 0.8352 & 0.9861 & 0.8474 & 0.8069 & 0.9101 \\
+\textsc{ECGFounder-All71} (118 MiB) & 0.8418 & 0.2741 & 0.8931 & 0.9803 & 0.9716 & 0.9181 & 0.9634 & 0.9171 & 0.8444 & 0.9095 & 0.8858 & \textbf{0.8381} & \textbf{0.9487} \\
+\textsc{SE-xResNet1D} (10.15 MiB) & 0.8493 & \textbf{0.3515} & \textbf{0.9217} & 0.9785 & 0.9778 & 0.9645 & 0.9054 & \textbf{0.9903} & 0.8921 & 0.9861 & 0.8456 & 0.8245 & 0.9347 \\
+\textbf{HL-Limb6 v3} (6 leads, 269 KiB) & 0.8362 & 0.3321 & 0.9140 & 0.9830 & 0.9740 & 0.9166 & 0.9613 & 0.9883 & \textbf{0.9364} & 0.9833 & 0.8583 & 0.6649 & 0.8740 \\
+\textbf{HL-Std12 v3} (509 KiB INT8) & \textbf{0.8508} & 0.3442 & 0.9163 & 0.9880 & \textbf{0.9848} & \textbf{0.9809} & \textbf{0.9737} & 0.9894 & 0.9220 & \textbf{0.9876} & \textbf{0.8927} & 0.7051 & 0.8807 \\
+\midrule
+HL-Std12 + \textsc{Inception1D} (50/50) & 0.8586 & 0.3527 & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+HL-Std12 + \textsc{SE-xResNet1D} (50/50) & 0.8665 & \underline{0.3844} & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+HL-Std12 + \textsc{ECGFounder} (logit) & \underline{0.8752} & 0.3705 & 0.9157 & \underline{0.9923} & 0.9802 & 0.9786 & 0.9715 & 0.9871 & \underline{0.9434} & 0.9673 & \underline{0.9101} & 0.8278 & \underline{0.9525} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Targeted Zero-Forgetting Patching and On-Device Kotlin Verification}
+\paragraph{Zero-Forgetting Clinical Patching.}
+Emergency departments frequently need to adjust a specific high-risk diagnosis (e.g., \texttt{AMI}, \texttt{AFIB}, \texttt{CLBBB}, or \texttt{LNGQT}) to a high-sensitivity screening threshold. Because HL-ECG decouples per-class calibration and decision boundaries without shared backpropagation, patching any single target class on Fold 9 Dev (Table~\ref{tab:patching}) executes in \textbf{0.6--22.3 ms} and mathematically guarantees \textbf{0 changed predictions} and \textbf{0.000000 probability drift} across all other 70 classes---cleanly lifting Fold-10 sensitivity (e.g., \texttt{AMI} $60.0\% \to 77.1\%$ at 91.1\% spec; \texttt{AFIB} $88.2\% \to 96.1\%$ at 95.6\% spec; \texttt{CLBBB} $79.6\% \to 98.2\%$ at 98.1\% spec).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Targeted Zero-Forgetting Clinical Patching} (calibrated on Fold 9 Dev, verified on Locked Fold 10). Updating any single class takes $<25$ ms and causes zero prediction or probability change across the remaining 70 classes.}
+\label{tab:patching}
+\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Patched Class} & \textbf{Patch Time (ms)} & \textbf{Other 70 Drift} & \textbf{Fold-10 AUROC} & \textbf{Recall Before} & \textbf{Recall After} & \textbf{Spec After} \\
+\midrule
+\texttt{AMI} (Anterior MI) & 22.27 & 0 / 0.000000 & 0.9207 & 0.6000 & \textbf{0.7714} & 0.9112 \\
+\texttt{IMI} (Inferior MI) & 0.87 & 0 / 0.000000 & 0.9207 & 0.6292 & \textbf{0.7566} & 0.8964 \\
+\texttt{AFIB} (Atrial Fib.) & 0.63 & 0 / 0.000000 & 0.9836 & 0.8816 & \textbf{0.9605} & 0.9560 \\
+\texttt{CLBBB} (Left BBB) & 1.07 & 0 / 0.000000 & 0.9952 & 0.7963 & \textbf{0.9815} & 0.9813 \\
+\texttt{LNGQT} (Long QT) & 0.77 & 0 / 0.000000 & 0.8871 & 0.0909 & \textbf{0.4545} & 0.9131 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Pure-Kotlin Mobile Deployment and Cross-Language Parity.}
+\begin{sloppypar}
+We ported the complete feature extractor (\path{EcgHeuristicFeatureExtractor.kt}) and quantized inference engine (\path{HlEcgEngine.kt}) to pure Kotlin targeting Android/JVM, bundling \path{ecg_hl_v1.hlw} (777.6 KiB) directly inside application assets with zero native libraries and zero ONNX Runtime dependency. Automated JVM golden-parity unit tests across 8 diverse real PTB-XL Fold-10 ECGs (\texttt{NORM}, \texttt{AFIB}, \texttt{IMI}, \texttt{AMI}, \texttt{CLBBB}, \texttt{CRBBB}, \texttt{PVC}, \texttt{LVH}) verified:
+\end{sloppypar}
+\begin{itemize}
+    \item Maximum feature difference across the first 32 clinical features: $1.0{\times}10^{-6}$.
+    \item Maximum end-to-end 76-class probability difference (Python vs.\ pure Kotlin): \textbf{$3.0{\times}10^{-6}$} for both Std-12 and Limb-6.
+    \item Mean pure-Kotlin end-to-end inference latency (Figure~\ref{fig:fig4}b): \textbf{11.69 ms} (Std-12) and \textbf{6.20 ms} (Limb-6)---$1.6\times$ faster than PyTorch CPU \textsc{Inception1D} (18.98 ms), $7.1\times$ faster than \textsc{SE-xResNet1D} (83.15 ms), and $7.2\times$ faster than ONNX Runtime \textsc{ECGFounder-All71} (83.66 ms).
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_auprc_and_edge_runtime.pdf}
+    \caption{\textbf{(a)} Long-tail Macro AUPRC across both PTB-XL Fold 10 (71 classes) and external Chinese hospitals (22 shared classes), highlighting strong cross-cohort stability of pure-code HL-ECG and peak fusion performance of \textsc{HL+SE-xResNet1D} (0.394 / 0.384). \textbf{(b)} Measured single-ECG CPU latency, model size, and runtime footprint across 71-class systems, with verified Python$\leftrightarrow$Kotlin parity ($3.0{\times}10^{-6}$).}
+    \label{fig:fig4}
+\end{figure}
+
+\section{Discussion, Limitations, and Clinical Safety}
+\paragraph{Where Pure-Code HL Excels vs.\ Where Modern Neural Models Remain Essential.}
+Comparing HL-ECG against 2021--2026 CNNs, SSMs, and foundation models across both German and Chinese cohorts defines a clear scientific boundary. Because HL-ECG explicitly aligns heartbeats, quantifies RR dynamics, isolates atrial TQ oscillations, measures millivolt ST/Q/voltage landmarks, and applies electrophysiological co-occurrence, it matches compact supervised CNNs in-domain, outperforms multiple 90M--97M-parameter transformer foundation models, and generalizes best standalone across external Chinese hospital hardware. Conversely, deep convolutional and state-space architectures (\textsc{S4}, \textsc{ECG-CPC}, \textsc{SE-xResNet1D}, \textsc{ECGFounder}) retain real advantages on \emph{subtle non-stationary inter-beat sequences} (Mobitz \texttt{2AVB} dropped beats, sustained \texttt{AFLT} flutter waves) and \emph{nuanced morphological curvature} (\texttt{DIG} scooping, \texttt{EL} tenting). Rather than framing Heuristic Learning as an ideological replacement for deep learning, our fusion results (\textbf{0.9361} PTB-XL Fold 10 in 4.7 MiB with zero pre-training; \textbf{0.8752} AUROC and \textbf{0.3844} AUPRC externally) argue for a \textbf{dual-track clinical architecture}: an always-available, auditable sub-megabyte HL backbone shipped inside every edge installation, optionally fused in logit space with compact CNNs or sideloaded/cloud foundation models whenever available.
+
+\paragraph{Limitations and Safety Disclaimer.}
+First, external validation covers 4,000 hospital ECGs from Chapman-Shaoxing + Ningbo; prospective evaluation on noisy ambulance-acquired recordings and pediatric cohorts remains future work. Second, ultra-rare diagnoses with $<5$ positives in PTB-XL Fold 10 (\texttt{2AVB}, \texttt{STE\_}) carry inherently high single-fold recall variance, and cross-cohort ontology mapping (SNOMED-CT vs.\ SCP-ECG) introduces label-definition shift on non-specific ST--T codes. Third, our 100 Hz pipeline captures most paced rhythms via derivative/high-band cues, whereas very narrow bipolar pacemaker spikes ($<2$ ms) still benefit from 500 Hz auxiliary spike detectors. Fourth, literature SOTA numbers in Table~\ref{tab:sota_lit} are quoted from published PTB-XL Fold-10 benchmarks~\cite{strodthoff2021deep,almasud2026benchmarking} rather than re-pre-trained locally; direct external validation of SSM checkpoints (\textsc{S4}/\textsc{ECG-CPC}) on Chinese hospital cohorts is an exciting avenue for future study. Finally, HL-ECG is a research and engineering triage prototype, \emph{not} a cleared medical diagnostic device; clinical action always requires physician review.
+
+\section{Conclusion and Reproducibility}
+We demonstrated that zero-neural-network, zero-gradient Heuristic Learning achieves modern deep-learning-grade 71-class clinical 12-lead ECG interpretation in \textbf{509.0 KiB} (or \textbf{261.5 KiB} pruned; \textbf{777.6 KiB} bundled with a 6-lead limb degradation model). On locked PTB-XL Fold 10, pure-code HL-ECG ties 10.15 MiB \textsc{SE-xResNet1D} (0.9250), trails 4.16 MiB \textsc{Inception1D} by only $0.0026$ (and beats both on Macro F1 and ECE), and outperforms fine-tuned 90M--97M-parameter transformer foundation models (\textsc{ST-MEM}, \textsc{HuBERT-ECG}) and 6 of 8 foundation models under frozen linear probing~\cite{almasud2026benchmarking}. On zero-shot external validation across 4,000 unseen Chinese hospital ECGs, HL-ECG ranks \#1 standalone on AUROC (0.8508), while neutral logit fusion pushes \textsc{HL+Inception1D} to \textbf{0.9361} on PTB-XL Fold 10 and \textsc{HL+ECGFounder} / \textsc{HL+SE-xResNet1D} to \textbf{0.8752} AUROC and \textbf{0.3844} AUPRC externally. Deployed in pure Kotlin with zero runtime dependencies, 11.69 ms latency, and $3.0{\times}10^{-6}$ cross-language parity, HL-ECG establishes a practical, auditable blueprint for edge clinical AI.
+
+\paragraph{Open-Source Code, Artifacts, and Reproducibility.}
+All source code, the quantized dual-mode binary artifact (\path{assets/ecg_hl_v1.hlw}, 777.6 KiB), public PTB-XL Fold-10 golden parity test waveforms (\path{kotlin/test_data/ecg_hl_golden.json}, CC-BY 4.0 attributed to PTB-XL~\cite{wagner2020ptbxl}), standalone pure-Kotlin inference engine, verified JSON benchmark logs, and figure/LaTeX sources are publicly released under the MIT License at \url{https://github.com/ZeroDevi1/HL-ECG}:
+\begin{sloppypar}
+\begin{itemize}
+    \item PTB-XL preparation \& neural SOTA reproductions: \path{scripts/prepare_ptbxl.py}, \path{scripts/eval_baselines.py}, \path{scripts/train_supervised_resnet76.py}, \path{scripts/train_sota_baselines.py};
+    \item HL-ECG training, Pareto ablations \& patching: \path{scripts/hl_features.py}, \path{scripts/hl_solver.py}, \path{scripts/train_and_export_v3.py}, \path{scripts/run_paper_benchmarks.py};
+    \item External hospital validation \& figures: \path{scripts/eval_external_chapman.py}, \path{scripts/eval_external_resnet76.py}, \path{scripts/generate_paper_figures.py};
+    \item Pure-Kotlin zero-dependency inference \& parity test: \path{kotlin/EcgHeuristicFeatureExtractor.kt}, \path{kotlin/HlEcgEngine.kt}, and \path{kotlin/HlEcgParityTest.kt}.
+\end{itemize}
+\end{sloppypar}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

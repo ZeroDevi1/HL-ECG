@@ -1,0 +1,18 @@
+{
+  "model": "Supervised ResNet1D-76 (PyTorch, same Folds 1-8 split)",
+  "n_params": 3137740,
+  "fp32_bytes": 12550960,
+  "int8_equiv_bytes": 3137740,
+  "train_seconds_rtx5060": 269.0,
+  "best_epoch": 26,
+  "cpu_single_ms": 41.78,
+  "dev_fold9": {
+    "macro_auroc_all71": 0.9228
+  },
+  "locked_fold10": {
+    "macro_auroc_all71": 0.9135,
+    "macro_auprc_all71": 0.3553,
+    "macro_auroc_super5": 0.9145,
+    "macro_auprc_super5": 0.7945
+  }
+}

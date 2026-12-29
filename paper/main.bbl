@@ -1,0 +1,145 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Weng(2026{\natexlab{a}})]{weng2026beating}
+Jiayi Weng.
+\newblock Beating neural nets with code.
+\newblock \url{https://trinkle23897.github.io/beating-neural-nets/}, December
+  2026{\natexlab{a}}.
+\newblock Blog post.
+
+\bibitem[Al-Masud et~al.(2026)Al-Masud, Lopez~Alcaraz, and
+  Strodthoff]{almasud2026benchmarking}
+M.~A. Al-Masud, Juan~Miguel Lopez~Alcaraz, and Nils Strodthoff.
+\newblock Benchmarking {ECG} foundational models: A reality check across
+  clinical tasks.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2509.25095.
+
+\bibitem[Wagner et~al.(2020)Wagner, Strodthoff, Bousseljot, Kreiseler, Lunze,
+  Samek, and Schaeffter]{wagner2020ptbxl}
+Patrick Wagner, Nils Strodthoff, Ralf-Dieter Bousseljot, Dieter Kreiseler,
+  Fatima~I. Lunze, Wojciech Samek, and Tobias Schaeffter.
+\newblock {PTB-XL}, a large publicly available electrocardiography dataset.
+\newblock \emph{Scientific Data}, 7\penalty0 (1):\penalty0 154, 2020.
+\newblock \doi{10.1038/s41597-020-0495-6}.
+
+\bibitem[Strodthoff et~al.(2021)Strodthoff, Wagner, Schaeffter, and
+  Samek]{strodthoff2021deep}
+Nils Strodthoff, Patrick Wagner, Tobias Schaeffter, and Wojciech Samek.
+\newblock Deep learning for {ECG} analysis: Benchmarks and insights from
+  {PTB-XL}.
+\newblock \emph{IEEE Journal of Biomedical and Health Informatics}, 25\penalty0
+  (5):\penalty0 1519--1528, 2021.
+\newblock \doi{10.1109/JBHI.2020.3022989}.
+
+\bibitem[Ribeiro et~al.(2020)Ribeiro, Ribeiro, Paix{\~a}o, Oliveira, Gomes,
+  Canazart, Ferreira, Andersson, Macfarlane, Meira~Jr., Sch{\"o}n, and
+  Ribeiro]{ribeiro2020automatic}
+Ant{\^o}nio~H. Ribeiro, Manoel~Horta Ribeiro, Gabriela M.~M. Paix{\~a}o,
+  Derick~M. Oliveira, Paulo~R. Gomes, J{\'e}ssica~A. Canazart, Milton P.~S.
+  Ferreira, Carl~R. Andersson, Peter~W. Macfarlane, Wagner Meira~Jr., Thomas~B.
+  Sch{\"o}n, and Antonio Luiz~P. Ribeiro.
+\newblock Automatic diagnosis of the 12-lead {ECG} using a deep neural network.
+\newblock \emph{Nature Communications}, 11\penalty0 (1):\penalty0 1760, 2020.
+
+\bibitem[Mehari and Strodthoff(2023)]{mehari2023towards}
+Temesgen Mehari and Nils Strodthoff.
+\newblock Towards quantitative precision for {ECG} analysis: Leveraging state
+  space models, self-supervision and patient metadata.
+\newblock \emph{IEEE Journal of Biomedical and Health Informatics}, 27\penalty0
+  (11):\penalty0 5326--5334, 2023.
+
+\bibitem[Li et~al.(2024)Li, Aguirre, Moura, Liu, Zhong, Sun, Clifford,
+  Westover, and Hong]{li2024ecgfounder}
+Jun Li, Aaron Aguirre, Junior Moura, Che Liu, Lanhai Zhong, Chenxi Sun, Gari
+  Clifford, Brandon Westover, and Shenda Hong.
+\newblock An electrocardiogram foundation model built on over 10 million
+  recordings with external evaluation across multiple domains.
+\newblock \emph{arXiv preprint arXiv:2410.04133}, 2024.
+
+\bibitem[Na et~al.(2024)Na, Park, Tae, and Joo]{na2024stmem}
+Yeongyeon Na, Minje Park, Yunwon Tae, and Sunghoon Joo.
+\newblock Guiding masked representation learning to capture spatio-temporal
+  relationship of electrocardiogram.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[McKeen et~al.(2024)McKeen, Oliva, Masood, Toma, Rubin, and
+  Wang]{mckeen2024ecgfm}
+Kaden McKeen, Laura Oliva, Sameer Masood, Augustin Toma, Barry Rubin, and
+  Bo~Wang.
+\newblock {ECG-FM}: An open electrocardiogram foundation model.
+\newblock \emph{arXiv preprint arXiv:2408.05178}, 2024.
+
+\bibitem[Kim(2024)]{kim2024ecgjepa}
+Sehun Kim.
+\newblock Learning general representation of 12-lead electrocardiogram with
+  joint-embedding predictive architecture.
+\newblock \emph{arXiv preprint arXiv:2410.08559}, 2024.
+
+\bibitem[Liu et~al.(2024)Liu, Wan, Ouyang, Shah, Bai, and Arcucci]{liu2024merl}
+Che Liu, Zhongwei Wan, Cheng Ouyang, Anand Shah, Wenjia Bai, and Rossella
+  Arcucci.
+\newblock Zero-shot {ECG} classification with multimodal learning and test-time
+  clinical knowledge enhancement.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
+
+\bibitem[Coppola et~al.(2024)Coppola, Savardi, Massussi, Adamo, Metra, and
+  Signoroni]{coppola2024hubert}
+Edoardo Coppola, Mattia Savardi, Mauro Massussi, Marianna Adamo, Marco Metra,
+  and Alberto Signoroni.
+\newblock {HuBERT-ECG}: A self-supervised foundation model for broad and
+  scalable cardiac applications.
+\newblock \emph{arXiv preprint arXiv:2411.09727}, 2024.
+
+\bibitem[Weng(2026{\natexlab{b}})]{weng2026lbg}
+Jiayi Weng.
+\newblock Learning beyond gradients.
+\newblock \url{https://trinkle23897.github.io/}, 2026{\natexlab{b}}.
+\newblock Blog post.
+
+\bibitem[Cranmer(2023)]{cranmer2023pysr}
+Miles Cranmer.
+\newblock Interpretable machine learning for science with {PySR} and
+  {SymbolicRegression.jl}.
+\newblock \emph{arXiv preprint arXiv:2305.01582}, 2023.
+
+\bibitem[Zheng et~al.(2020)Zheng, Zhang, Danioko, Yao, Guo, and
+  Rakovski]{zheng2020chapman}
+Jianwei Zheng, Jianming Zhang, Sidy Danioko, Hai Yao, Hangyuan Guo, and Cyril
+  Rakovski.
+\newblock A 12-lead electrocardiogram database for arrhythmia research covering
+  more than 10,000 patients.
+\newblock \emph{Scientific Data}, 7\penalty0 (1):\penalty0 48, 2020.
+\newblock \doi{10.1038/s41597-020-0386-x}.
+
+\bibitem[Zheng et~al.(2022)Zheng, Guo, and Chu]{zheng2022ningbo}
+Jianwei Zheng, Hangyuan Guo, and Huimin Chu.
+\newblock A large scale 12-lead electrocardiogram database for arrhythmia
+  study.
+\newblock \emph{PhysioNet}, 2022.
+\newblock \doi{10.13026/wgex-er52}.
+
+\bibitem[Dempster et~al.(2021)Dempster, Schmidt, and
+  Webb]{dempster2021minirocket}
+Angus Dempster, Daniel~F. Schmidt, and Geoffrey~I. Webb.
+\newblock {MiniRocket}: A very fast (almost) deterministic transform for time
+  series classification.
+\newblock In \emph{Proceedings of the 27th ACM SIGKDD Conference on Knowledge
+  Discovery \& Data Mining}, pages 248--257, 2021.
+\newblock \doi{10.1145/3447548.3467231}.
+
+\bibitem[Platt(1999)]{platt1999probabilistic}
+John~C. Platt.
+\newblock Probabilistic outputs for support vector machines and comparisons to
+  regularized likelihood methods.
+\newblock In \emph{Advances in Large Margin Classifiers}, pages 61--74. MIT
+  Press, 1999.
+
+\end{thebibliography}

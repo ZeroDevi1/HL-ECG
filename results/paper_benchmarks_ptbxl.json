@@ -1,0 +1,3448 @@
+{
+  "pareto_and_ablation": [
+    {
+      "name": "MiniROCKET-Only (No Clinical, No S2)",
+      "category": "ablation",
+      "bytes": 146712,
+      "kib": 143.3,
+      "fold10": {
+        "macro_auroc_all71": 0.9059,
+        "macro_auprc_all71": 0.329,
+        "macro_brier_all71": 0.01736,
+        "macro_ece_all71": 0.00627,
+        "macro_auroc_super5": 0.9074,
+        "macro_auprc_super5": 0.7747,
+        "macro_brier_super5": 0.09264,
+        "macro_ece_super5": 0.02443,
+        "super5_auroc": {
+          "NORM": 0.9316,
+          "MI": 0.8919,
+          "STTC": 0.9228,
+          "CD": 0.9047,
+          "HYP": 0.8858
+        },
+        "super5_auprc": {
+          "NORM": 0.8978,
+          "MI": 0.7551,
+          "STTC": 0.7936,
+          "CD": 0.799,
+          "HYP": 0.6278
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.8472,
+          "MI": 0.6721,
+          "STTC": 0.7376,
+          "CD": 0.7103,
+          "HYP": 0.5871
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.9065,
+          "MI": 0.6745,
+          "STTC": 0.7716,
+          "CD": 0.6996,
+          "HYP": 0.5916
+        },
+        "macro_f1_super5_tuned": 0.7109,
+        "macro_f1_all71_tuned": 0.3357,
+        "macro_f1_all71_at_0.5": 0.2319,
+        "critical_auroc": {
+          "AFIB": 0.98,
+          "AFLT": 0.8797,
+          "3AVB": 0.9934,
+          "2AVB": 0.893,
+          "CLBBB": 0.9982,
+          "CRBBB": 0.9972,
+          "AMI": 0.8954,
+          "IMI": 0.8969,
+          "ASMI": 0.9612,
+          "STE_": 0.9756,
+          "STD_": 0.8589,
+          "WPW": 0.9324,
+          "LNGQT": 0.9308,
+          "PACE": 0.8747,
+          "PVC": 0.9905
+        },
+        "critical_auprc": {
+          "AFIB": 0.8636,
+          "AFLT": 0.6803,
+          "3AVB": 0.1218,
+          "2AVB": 0.0042,
+          "CLBBB": 0.9243,
+          "CRBBB": 0.8541,
+          "AMI": 0.2339,
+          "IMI": 0.572,
+          "ASMI": 0.7623,
+          "STE_": 0.041,
+          "STD_": 0.2075,
+          "WPW": 0.5512,
+          "LNGQT": 0.1478,
+          "PACE": 0.7545,
+          "PVC": 0.8132
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.8158,
+          "AFLT": 0.5714,
+          "3AVB": 0.0,
+          "2AVB": 0.0,
+          "CLBBB": 0.8333,
+          "CRBBB": 0.9074,
+          "AMI": 0.4286,
+          "IMI": 0.5356,
+          "ASMI": 0.6966,
+          "STE_": 0.0,
+          "STD_": 0.4158,
+          "WPW": 0.375,
+          "LNGQT": 0.3636,
+          "PACE": 0.6071,
+          "PVC": 0.9649
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9276,
+          "AFLT": 0.8571,
+          "3AVB": 1.0,
+          "2AVB": 0.0,
+          "CLBBB": 1.0,
+          "CRBBB": 1.0,
+          "AMI": 0.5429,
+          "IMI": 0.4532,
+          "ASMI": 0.7778,
+          "STE_": 1.0,
+          "STD_": 0.3267,
+          "WPW": 0.75,
+          "LNGQT": 0.6364,
+          "PACE": 0.8214,
+          "PVC": 0.9825
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.9403,
+          "2AVB": 0.893,
+          "3AVB": 0.9934,
+          "ABQRS": 0.7672,
+          "AFIB": 0.98,
+          "AFLT": 0.8797,
+          "ALMI": 0.9367,
+          "AMI": 0.8954,
+          "ANEUR": 0.8917,
+          "ASMI": 0.9612,
+          "BIGU": 0.8893,
+          "CLBBB": 0.9982,
+          "CRBBB": 0.9972,
+          "DIG": 0.9033,
+          "EL": 0.8565,
+          "HVOLT": 0.8753,
+          "ILBBB": 0.8754,
+          "ILMI": 0.9349,
+          "IMI": 0.8969,
+          "INJAL": 0.9827,
+          "INJAS": 0.9821,
+          "INJIL": 0.9012,
+          "INJIN": 0.9984,
+          "INJLA": 0.6444,
+          "INVT": 0.946,
+          "IPLMI": 0.7047,
+          "IPMI": 0.9021,
+          "IRBBB": 0.9572,
+          "ISCAL": 0.9115,
+          "ISCAN": 0.8289,
+          "ISCAS": 0.954,
+          "ISCIL": 0.928,
+          "ISCIN": 0.9443,
+          "ISCLA": 0.9443,
+          "ISC_": 0.9547,
+          "IVCD": 0.7368,
+          "LAFB": 0.9754,
+          "LAO/LAE": 0.8494,
+          "LMI": 0.8615,
+          "LNGQT": 0.9308,
+          "LOWT": 0.8958,
+          "LPFB": 0.9875,
+          "LPR": 0.9463,
+          "LVH": 0.9451,
+          "LVOLT": 0.9503,
+          "NDT": 0.9127,
+          "NORM": 0.9316,
+          "NST_": 0.7981,
+          "NT_": 0.8607,
+          "PAC": 0.8629,
+          "PACE": 0.8747,
+          "PMI": 0.8588,
+          "PRC(S)": 0.9727,
+          "PSVT": 0.992,
+          "PVC": 0.9905,
+          "QWAVE": 0.7909,
+          "RAO/RAE": 0.9665,
+          "RVH": 0.9041,
+          "SARRH": 0.8361,
+          "SBRAD": 0.9444,
+          "SEHYP": 0.9982,
+          "SR": 0.8745,
+          "STACH": 0.9856,
+          "STD_": 0.8589,
+          "STE_": 0.9756,
+          "SVARR": 0.8477,
+          "SVTAC": 0.9938,
+          "TAB_": 0.7596,
+          "TRIGU": 0.7771,
+          "VCLVH": 0.8873,
+          "WPW": 0.9324
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.4044,
+          "2AVB": 0.0042,
+          "3AVB": 0.1218,
+          "ABQRS": 0.357,
+          "AFIB": 0.8636,
+          "AFLT": 0.6803,
+          "ALMI": 0.3355,
+          "AMI": 0.2339,
+          "ANEUR": 0.2688,
+          "ASMI": 0.7623,
+          "BIGU": 0.2633,
+          "CLBBB": 0.9243,
+          "CRBBB": 0.8541,
+          "DIG": 0.1727,
+          "EL": 0.0156,
+          "HVOLT": 0.0386,
+          "ILBBB": 0.217,
+          "ILMI": 0.5182,
+          "IMI": 0.572,
+          "INJAL": 0.4277,
+          "INJAS": 0.3816,
+          "INJIL": 0.0068,
+          "INJIN": 0.6111,
+          "INJLA": 0.0019,
+          "INVT": 0.1806,
+          "IPLMI": 0.2305,
+          "IPMI": 0.0203,
+          "IRBBB": 0.6628,
+          "ISCAL": 0.2496,
+          "ISCAN": 0.0241,
+          "ISCAS": 0.2016,
+          "ISCIL": 0.2081,
+          "ISCIN": 0.1744,
+          "ISCLA": 0.1088,
+          "ISC_": 0.6611,
+          "IVCD": 0.1642,
+          "LAFB": 0.8125,
+          "LAO/LAE": 0.1034,
+          "LMI": 0.1391,
+          "LNGQT": 0.1478,
+          "LOWT": 0.1162,
+          "LPFB": 0.5598,
+          "LPR": 0.3317,
+          "LVH": 0.6985,
+          "LVOLT": 0.098,
+          "NDT": 0.4751,
+          "NORM": 0.8978,
+          "NST_": 0.1319,
+          "NT_": 0.1354,
+          "PAC": 0.2121,
+          "PACE": 0.7545,
+          "PMI": 0.0471,
+          "PRC(S)": 0.0164,
+          "PSVT": 0.2778,
+          "PVC": 0.8132,
+          "QWAVE": 0.1468,
+          "RAO/RAE": 0.2941,
+          "RVH": 0.1715,
+          "SARRH": 0.1505,
+          "SBRAD": 0.5383,
+          "SEHYP": 0.2917,
+          "SR": 0.9444,
+          "STACH": 0.903,
+          "STD_": 0.2075,
+          "STE_": 0.041,
+          "SVARR": 0.0509,
+          "SVTAC": 0.1426,
+          "TAB_": 0.004,
+          "TRIGU": 0.003,
+          "VCLVH": 0.2263,
+          "WPW": 0.5512
+        }
+      }
+    },
+    {
+      "name": "HL-Tiny (v0 stats)",
+      "category": "hl_pareto",
+      "bytes": 21720,
+      "kib": 21.2,
+      "fold10": {
+        "macro_auroc_all71": 0.854,
+        "macro_auprc_all71": 0.2261,
+        "macro_brier_all71": 0.02043,
+        "macro_ece_all71": 0.00627,
+        "macro_auroc_super5": 0.8727,
+        "macro_auprc_super5": 0.704,
+        "macro_brier_super5": 0.10829,
+        "macro_ece_super5": 0.02261,
+        "super5_auroc": {
+          "NORM": 0.905,
+          "MI": 0.8272,
+          "STTC": 0.8985,
+          "CD": 0.8591,
+          "HYP": 0.8736
+        },
+        "super5_auprc": {
+          "NORM": 0.8611,
+          "MI": 0.626,
+          "STTC": 0.7187,
+          "CD": 0.7297,
+          "HYP": 0.5845
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.8142,
+          "MI": 0.6146,
+          "STTC": 0.6804,
+          "CD": 0.6688,
+          "HYP": 0.5534
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.8785,
+          "MI": 0.6945,
+          "STTC": 0.7908,
+          "CD": 0.6371,
+          "HYP": 0.5344
+        },
+        "macro_f1_super5_tuned": 0.6663,
+        "macro_f1_all71_tuned": 0.2365,
+        "macro_f1_all71_at_0.5": 0.1508,
+        "critical_auroc": {
+          "AFIB": 0.8927,
+          "AFLT": 0.9261,
+          "3AVB": 0.9738,
+          "2AVB": 0.4178,
+          "CLBBB": 0.9949,
+          "CRBBB": 0.9958,
+          "AMI": 0.8374,
+          "IMI": 0.8131,
+          "ASMI": 0.914,
+          "STE_": 0.9046,
+          "STD_": 0.8164,
+          "WPW": 0.912,
+          "LNGQT": 0.91,
+          "PACE": 0.9298,
+          "PVC": 0.9897
+        },
+        "critical_auprc": {
+          "AFIB": 0.4996,
+          "AFLT": 0.5056,
+          "3AVB": 0.0453,
+          "2AVB": 0.0008,
+          "CLBBB": 0.8399,
+          "CRBBB": 0.8057,
+          "AMI": 0.0986,
+          "IMI": 0.3508,
+          "ASMI": 0.5822,
+          "STE_": 0.0091,
+          "STD_": 0.1854,
+          "WPW": 0.0611,
+          "LNGQT": 0.0665,
+          "PACE": 0.6866,
+          "PVC": 0.7881
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.6316,
+          "AFLT": 0.4286,
+          "3AVB": 0.0,
+          "2AVB": 0.0,
+          "CLBBB": 0.7963,
+          "CRBBB": 0.9074,
+          "AMI": 0.2,
+          "IMI": 0.4944,
+          "ASMI": 0.6667,
+          "STE_": 0.0,
+          "STD_": 0.4059,
+          "WPW": 0.0,
+          "LNGQT": 0.1818,
+          "PACE": 0.5714,
+          "PVC": 0.9123
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.5658,
+          "AFLT": 0.8571,
+          "3AVB": 1.0,
+          "2AVB": 0.0,
+          "CLBBB": 1.0,
+          "CRBBB": 1.0,
+          "AMI": 0.4571,
+          "IMI": 0.2734,
+          "ASMI": 0.547,
+          "STE_": 0.0,
+          "STD_": 0.297,
+          "WPW": 0.625,
+          "LNGQT": 0.5455,
+          "PACE": 0.75,
+          "PVC": 0.9737
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.7549,
+          "2AVB": 0.4178,
+          "3AVB": 0.9738,
+          "ABQRS": 0.7301,
+          "AFIB": 0.8927,
+          "AFLT": 0.9261,
+          "ALMI": 0.9051,
+          "AMI": 0.8374,
+          "ANEUR": 0.9211,
+          "ASMI": 0.914,
+          "BIGU": 0.8234,
+          "CLBBB": 0.9949,
+          "CRBBB": 0.9958,
+          "DIG": 0.8102,
+          "EL": 0.8359,
+          "HVOLT": 0.8936,
+          "ILBBB": 0.8584,
+          "ILMI": 0.9126,
+          "IMI": 0.8131,
+          "INJAL": 0.9709,
+          "INJAS": 0.9614,
+          "INJIL": 0.7168,
+          "INJIN": 0.885,
+          "INJLA": 0.6753,
+          "INVT": 0.8814,
+          "IPLMI": 0.8582,
+          "IPMI": 0.971,
+          "IRBBB": 0.9066,
+          "ISCAL": 0.8839,
+          "ISCAN": 0.7979,
+          "ISCAS": 0.9164,
+          "ISCIL": 0.8829,
+          "ISCIN": 0.8841,
+          "ISCLA": 0.8526,
+          "ISC_": 0.9339,
+          "IVCD": 0.6898,
+          "LAFB": 0.979,
+          "LAO/LAE": 0.7949,
+          "LMI": 0.7806,
+          "LNGQT": 0.91,
+          "LOWT": 0.8183,
+          "LPFB": 0.9871,
+          "LPR": 0.7976,
+          "LVH": 0.9335,
+          "LVOLT": 0.9275,
+          "NDT": 0.8717,
+          "NORM": 0.905,
+          "NST_": 0.7852,
+          "NT_": 0.8592,
+          "PAC": 0.7113,
+          "PACE": 0.9298,
+          "PMI": 0.9577,
+          "PRC(S)": 0.7683,
+          "PSVT": 0.9592,
+          "PVC": 0.9897,
+          "QWAVE": 0.724,
+          "RAO/RAE": 0.9629,
+          "RVH": 0.917,
+          "SARRH": 0.6862,
+          "SBRAD": 0.9139,
+          "SEHYP": 0.9948,
+          "SR": 0.7632,
+          "STACH": 0.956,
+          "STD_": 0.8164,
+          "STE_": 0.9046,
+          "SVARR": 0.7707,
+          "SVTAC": 0.9652,
+          "TAB_": 0.4067,
+          "TRIGU": 0.5093,
+          "VCLVH": 0.8859,
+          "WPW": 0.912
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.1031,
+          "2AVB": 0.0008,
+          "3AVB": 0.0453,
+          "ABQRS": 0.3569,
+          "AFIB": 0.4996,
+          "AFLT": 0.5056,
+          "ALMI": 0.1379,
+          "AMI": 0.0986,
+          "ANEUR": 0.0939,
+          "ASMI": 0.5822,
+          "BIGU": 0.2061,
+          "CLBBB": 0.8399,
+          "CRBBB": 0.8057,
+          "DIG": 0.0434,
+          "EL": 0.0349,
+          "HVOLT": 0.022,
+          "ILBBB": 0.068,
+          "ILMI": 0.3078,
+          "IMI": 0.3508,
+          "INJAL": 0.3028,
+          "INJAS": 0.1979,
+          "INJIL": 0.0025,
+          "INJIN": 0.0065,
+          "INJLA": 0.0021,
+          "INVT": 0.1429,
+          "IPLMI": 0.0552,
+          "IPMI": 0.0515,
+          "IRBBB": 0.4193,
+          "ISCAL": 0.1475,
+          "ISCAN": 0.0055,
+          "ISCAS": 0.0932,
+          "ISCIL": 0.0993,
+          "ISCIN": 0.137,
+          "ISCLA": 0.111,
+          "ISC_": 0.5456,
+          "IVCD": 0.1035,
+          "LAFB": 0.795,
+          "LAO/LAE": 0.0568,
+          "LMI": 0.0456,
+          "LNGQT": 0.0665,
+          "LOWT": 0.0697,
+          "LPFB": 0.4877,
+          "LPR": 0.0862,
+          "LVH": 0.649,
+          "LVOLT": 0.0733,
+          "NDT": 0.3749,
+          "NORM": 0.8611,
+          "NST_": 0.1342,
+          "NT_": 0.1222,
+          "PAC": 0.049,
+          "PACE": 0.6866,
+          "PMI": 0.0611,
+          "PRC(S)": 0.002,
+          "PSVT": 0.0771,
+          "PVC": 0.7881,
+          "QWAVE": 0.0885,
+          "RAO/RAE": 0.2757,
+          "RVH": 0.198,
+          "SARRH": 0.0882,
+          "SBRAD": 0.4164,
+          "SEHYP": 0.1333,
+          "SR": 0.8949,
+          "STACH": 0.4149,
+          "STD_": 0.1854,
+          "STE_": 0.0091,
+          "SVARR": 0.0315,
+          "SVTAC": 0.0389,
+          "TAB_": 0.0015,
+          "TRIGU": 0.0061,
+          "VCLVH": 0.1949,
+          "WPW": 0.0611
+        }
+      }
+    },
+    {
+      "name": "HL-Mini (v1 clinical, S1)",
+      "category": "hl_pareto",
+      "bytes": 101604,
+      "kib": 99.2,
+      "fold10": {
+        "macro_auroc_all71": 0.9171,
+        "macro_auprc_all71": 0.3123,
+        "macro_brier_all71": 0.01747,
+        "macro_ece_all71": 0.00656,
+        "macro_auroc_super5": 0.9059,
+        "macro_auprc_super5": 0.7677,
+        "macro_brier_super5": 0.09396,
+        "macro_ece_super5": 0.02465,
+        "super5_auroc": {
+          "NORM": 0.924,
+          "MI": 0.8959,
+          "STTC": 0.9207,
+          "CD": 0.8996,
+          "HYP": 0.8894
+        },
+        "super5_auprc": {
+          "NORM": 0.8864,
+          "MI": 0.7619,
+          "STTC": 0.7613,
+          "CD": 0.8054,
+          "HYP": 0.6234
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.837,
+          "MI": 0.7056,
+          "STTC": 0.7369,
+          "CD": 0.7116,
+          "HYP": 0.5929
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.8982,
+          "MI": 0.7036,
+          "STTC": 0.7716,
+          "CD": 0.7137,
+          "HYP": 0.6336
+        },
+        "macro_f1_super5_tuned": 0.7168,
+        "macro_f1_all71_tuned": 0.3221,
+        "macro_f1_all71_at_0.5": 0.2257,
+        "critical_auroc": {
+          "AFIB": 0.9754,
+          "AFLT": 0.8753,
+          "3AVB": 0.9622,
+          "2AVB": 0.899,
+          "CLBBB": 0.9977,
+          "CRBBB": 0.998,
+          "AMI": 0.9106,
+          "IMI": 0.9075,
+          "ASMI": 0.9556,
+          "STE_": 0.9581,
+          "STD_": 0.8548,
+          "WPW": 0.9326,
+          "LNGQT": 0.9352,
+          "PACE": 0.9203,
+          "PVC": 0.9919
+        },
+        "critical_auprc": {
+          "AFIB": 0.9122,
+          "AFLT": 0.5923,
+          "3AVB": 0.0179,
+          "2AVB": 0.0045,
+          "CLBBB": 0.9117,
+          "CRBBB": 0.9182,
+          "AMI": 0.1742,
+          "IMI": 0.5629,
+          "ASMI": 0.7474,
+          "STE_": 0.0233,
+          "STD_": 0.2099,
+          "WPW": 0.2469,
+          "LNGQT": 0.116,
+          "PACE": 0.7454,
+          "PVC": 0.8182
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.875,
+          "AFLT": 0.4286,
+          "3AVB": 0.0,
+          "2AVB": 0.0,
+          "CLBBB": 0.8333,
+          "CRBBB": 0.9444,
+          "AMI": 0.5429,
+          "IMI": 0.6816,
+          "ASMI": 0.7393,
+          "STE_": 0.0,
+          "STD_": 0.5248,
+          "WPW": 0.125,
+          "LNGQT": 0.5455,
+          "PACE": 0.6429,
+          "PVC": 0.9561
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9474,
+          "AFLT": 0.8571,
+          "3AVB": 0.5,
+          "2AVB": 0.0,
+          "CLBBB": 1.0,
+          "CRBBB": 1.0,
+          "AMI": 0.5429,
+          "IMI": 0.5281,
+          "ASMI": 0.7906,
+          "STE_": 0.6667,
+          "STD_": 0.3465,
+          "WPW": 0.75,
+          "LNGQT": 0.7273,
+          "PACE": 0.8214,
+          "PVC": 0.9912
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.955,
+          "2AVB": 0.899,
+          "3AVB": 0.9622,
+          "ABQRS": 0.788,
+          "AFIB": 0.9754,
+          "AFLT": 0.8753,
+          "ALMI": 0.9323,
+          "AMI": 0.9106,
+          "ANEUR": 0.8901,
+          "ASMI": 0.9556,
+          "BIGU": 0.9212,
+          "CLBBB": 0.9977,
+          "CRBBB": 0.998,
+          "DIG": 0.8876,
+          "EL": 0.8677,
+          "HVOLT": 0.9244,
+          "ILBBB": 0.8676,
+          "ILMI": 0.9359,
+          "IMI": 0.9075,
+          "INJAL": 0.9648,
+          "INJAS": 0.9827,
+          "INJIL": 0.9838,
+          "INJIN": 0.9977,
+          "INJLA": 0.645,
+          "INVT": 0.9122,
+          "IPLMI": 0.905,
+          "IPMI": 0.9569,
+          "IRBBB": 0.9642,
+          "ISCAL": 0.9151,
+          "ISCAN": 0.92,
+          "ISCAS": 0.9417,
+          "ISCIL": 0.9371,
+          "ISCIN": 0.9393,
+          "ISCLA": 0.9094,
+          "ISC_": 0.9505,
+          "IVCD": 0.7617,
+          "LAFB": 0.9798,
+          "LAO/LAE": 0.8551,
+          "LMI": 0.9055,
+          "LNGQT": 0.9352,
+          "LOWT": 0.8634,
+          "LPFB": 0.9893,
+          "LPR": 0.9669,
+          "LVH": 0.9453,
+          "LVOLT": 0.9219,
+          "NDT": 0.8949,
+          "NORM": 0.924,
+          "NST_": 0.8269,
+          "NT_": 0.8919,
+          "PAC": 0.9668,
+          "PACE": 0.9203,
+          "PMI": 0.9793,
+          "PRC(S)": 0.9126,
+          "PSVT": 0.998,
+          "PVC": 0.9919,
+          "QWAVE": 0.7922,
+          "RAO/RAE": 0.9649,
+          "RVH": 0.9053,
+          "SARRH": 0.9386,
+          "SBRAD": 0.9492,
+          "SEHYP": 0.9613,
+          "SR": 0.894,
+          "STACH": 0.9886,
+          "STD_": 0.8548,
+          "STE_": 0.9581,
+          "SVARR": 0.8916,
+          "SVTAC": 0.9661,
+          "TAB_": 0.5434,
+          "TRIGU": 0.9734,
+          "VCLVH": 0.8914,
+          "WPW": 0.9326
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.4069,
+          "2AVB": 0.0045,
+          "3AVB": 0.0179,
+          "ABQRS": 0.4368,
+          "AFIB": 0.9122,
+          "AFLT": 0.5923,
+          "ALMI": 0.3616,
+          "AMI": 0.1742,
+          "ANEUR": 0.1474,
+          "ASMI": 0.7474,
+          "BIGU": 0.3009,
+          "CLBBB": 0.9117,
+          "CRBBB": 0.9182,
+          "DIG": 0.0863,
+          "EL": 0.0344,
+          "HVOLT": 0.0443,
+          "ILBBB": 0.2769,
+          "ILMI": 0.4497,
+          "IMI": 0.5629,
+          "INJAL": 0.4165,
+          "INJAS": 0.4364,
+          "INJIL": 0.0394,
+          "INJIN": 0.225,
+          "INJLA": 0.0019,
+          "INVT": 0.1314,
+          "IPLMI": 0.0836,
+          "IPMI": 0.0297,
+          "IRBBB": 0.5871,
+          "ISCAL": 0.1903,
+          "ISCAN": 0.0243,
+          "ISCAS": 0.1149,
+          "ISCIL": 0.1233,
+          "ISCIN": 0.1213,
+          "ISCLA": 0.0559,
+          "ISC_": 0.6053,
+          "IVCD": 0.1503,
+          "LAFB": 0.8257,
+          "LAO/LAE": 0.0939,
+          "LMI": 0.1181,
+          "LNGQT": 0.116,
+          "LOWT": 0.0944,
+          "LPFB": 0.5207,
+          "LPR": 0.2367,
+          "LVH": 0.7009,
+          "LVOLT": 0.0844,
+          "NDT": 0.3921,
+          "NORM": 0.8864,
+          "NST_": 0.133,
+          "NT_": 0.1465,
+          "PAC": 0.4077,
+          "PACE": 0.7454,
+          "PMI": 0.1112,
+          "PRC(S)": 0.0052,
+          "PSVT": 0.5909,
+          "PVC": 0.8182,
+          "QWAVE": 0.0961,
+          "RAO/RAE": 0.2942,
+          "RVH": 0.2253,
+          "SARRH": 0.4382,
+          "SBRAD": 0.5069,
+          "SEHYP": 0.0893,
+          "SR": 0.954,
+          "STACH": 0.7076,
+          "STD_": 0.2099,
+          "STE_": 0.0233,
+          "SVARR": 0.0809,
+          "SVTAC": 0.2665,
+          "TAB_": 0.0019,
+          "TRIGU": 0.0409,
+          "VCLVH": 0.2393,
+          "WPW": 0.2469
+        }
+      }
+    },
+    {
+      "name": "HL-Compact (v1 clinical + S2)",
+      "category": "hl_pareto",
+      "bytes": 210056,
+      "kib": 205.1,
+      "fold10": {
+        "macro_auroc_all71": 0.9226,
+        "macro_auprc_all71": 0.3436,
+        "macro_brier_all71": 0.0167,
+        "macro_ece_all71": 0.0071,
+        "macro_auroc_super5": 0.9207,
+        "macro_auprc_super5": 0.7994,
+        "macro_brier_super5": 0.08587,
+        "macro_ece_super5": 0.02337,
+        "super5_auroc": {
+          "NORM": 0.9386,
+          "MI": 0.9116,
+          "STTC": 0.9336,
+          "CD": 0.9159,
+          "HYP": 0.904
+        },
+        "super5_auprc": {
+          "NORM": 0.9116,
+          "MI": 0.7891,
+          "STTC": 0.805,
+          "CD": 0.8276,
+          "HYP": 0.6639
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.8527,
+          "MI": 0.734,
+          "STTC": 0.7599,
+          "CD": 0.7443,
+          "HYP": 0.6052
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.9107,
+          "MI": 0.7527,
+          "STTC": 0.8081,
+          "CD": 0.7278,
+          "HYP": 0.626
+        },
+        "macro_f1_super5_tuned": 0.7392,
+        "macro_f1_all71_tuned": 0.3477,
+        "macro_f1_all71_at_0.5": 0.2524,
+        "critical_auroc": {
+          "AFIB": 0.9818,
+          "AFLT": 0.9412,
+          "3AVB": 0.9966,
+          "2AVB": 0.9153,
+          "CLBBB": 0.9977,
+          "CRBBB": 0.9982,
+          "AMI": 0.9178,
+          "IMI": 0.9131,
+          "ASMI": 0.9622,
+          "STE_": 0.8489,
+          "STD_": 0.867,
+          "WPW": 0.9003,
+          "LNGQT": 0.8918,
+          "PACE": 0.976,
+          "PVC": 0.9922
+        },
+        "critical_auprc": {
+          "AFIB": 0.9143,
+          "AFLT": 0.6451,
+          "3AVB": 0.1964,
+          "2AVB": 0.0053,
+          "CLBBB": 0.912,
+          "CRBBB": 0.9304,
+          "AMI": 0.2213,
+          "IMI": 0.5905,
+          "ASMI": 0.7836,
+          "STE_": 0.0077,
+          "STD_": 0.2396,
+          "WPW": 0.3537,
+          "LNGQT": 0.1299,
+          "PACE": 0.7602,
+          "PVC": 0.8102
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.8882,
+          "AFLT": 0.4286,
+          "3AVB": 0.5,
+          "2AVB": 0.0,
+          "CLBBB": 0.8704,
+          "CRBBB": 0.963,
+          "AMI": 0.4857,
+          "IMI": 0.6367,
+          "ASMI": 0.7479,
+          "STE_": 0.0,
+          "STD_": 0.604,
+          "WPW": 0.5,
+          "LNGQT": 0.1818,
+          "PACE": 0.6071,
+          "PVC": 0.9825
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9474,
+          "AFLT": 0.8571,
+          "3AVB": 1.0,
+          "2AVB": 0.0,
+          "CLBBB": 1.0,
+          "CRBBB": 1.0,
+          "AMI": 0.6571,
+          "IMI": 0.5543,
+          "ASMI": 0.8205,
+          "STE_": 0.3333,
+          "STD_": 0.3267,
+          "WPW": 0.625,
+          "LNGQT": 0.3636,
+          "PACE": 0.8929,
+          "PVC": 0.9912
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.9597,
+          "2AVB": 0.9153,
+          "3AVB": 0.9966,
+          "ABQRS": 0.8063,
+          "AFIB": 0.9818,
+          "AFLT": 0.9412,
+          "ALMI": 0.9473,
+          "AMI": 0.9178,
+          "ANEUR": 0.9357,
+          "ASMI": 0.9622,
+          "BIGU": 0.9863,
+          "CLBBB": 0.9977,
+          "CRBBB": 0.9982,
+          "DIG": 0.8458,
+          "EL": 0.8537,
+          "HVOLT": 0.9577,
+          "ILBBB": 0.8716,
+          "ILMI": 0.9534,
+          "IMI": 0.9131,
+          "INJAL": 0.9672,
+          "INJAS": 0.9825,
+          "INJIL": 0.9786,
+          "INJIN": 0.998,
+          "INJLA": 0.8101,
+          "INVT": 0.9479,
+          "IPLMI": 0.9537,
+          "IPMI": 0.9327,
+          "IRBBB": 0.974,
+          "ISCAL": 0.9289,
+          "ISCAN": 0.8985,
+          "ISCAS": 0.9483,
+          "ISCIL": 0.9321,
+          "ISCIN": 0.9311,
+          "ISCLA": 0.9281,
+          "ISC_": 0.961,
+          "IVCD": 0.767,
+          "LAFB": 0.9812,
+          "LAO/LAE": 0.8524,
+          "LMI": 0.8976,
+          "LNGQT": 0.8918,
+          "LOWT": 0.8991,
+          "LPFB": 0.9929,
+          "LPR": 0.964,
+          "LVH": 0.9528,
+          "LVOLT": 0.9518,
+          "NDT": 0.9191,
+          "NORM": 0.9386,
+          "NST_": 0.8315,
+          "NT_": 0.8962,
+          "PAC": 0.9767,
+          "PACE": 0.976,
+          "PMI": 0.9891,
+          "PRC(S)": 0.8653,
+          "PSVT": 0.9973,
+          "PVC": 0.9922,
+          "QWAVE": 0.8173,
+          "RAO/RAE": 0.9648,
+          "RVH": 0.9053,
+          "SARRH": 0.9598,
+          "SBRAD": 0.9476,
+          "SEHYP": 0.9624,
+          "SR": 0.8989,
+          "STACH": 0.99,
+          "STD_": 0.867,
+          "STE_": 0.8489,
+          "SVARR": 0.9128,
+          "SVTAC": 0.8882,
+          "TAB_": 0.4015,
+          "TRIGU": 0.9877,
+          "VCLVH": 0.9024,
+          "WPW": 0.9003
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.4671,
+          "2AVB": 0.0053,
+          "3AVB": 0.1964,
+          "ABQRS": 0.4806,
+          "AFIB": 0.9143,
+          "AFLT": 0.6451,
+          "ALMI": 0.3854,
+          "AMI": 0.2213,
+          "ANEUR": 0.0614,
+          "ASMI": 0.7836,
+          "BIGU": 0.4047,
+          "CLBBB": 0.912,
+          "CRBBB": 0.9304,
+          "DIG": 0.2853,
+          "EL": 0.023,
+          "HVOLT": 0.0425,
+          "ILBBB": 0.2225,
+          "ILMI": 0.4975,
+          "IMI": 0.5905,
+          "INJAL": 0.4314,
+          "INJAS": 0.4406,
+          "INJIL": 0.0333,
+          "INJIN": 0.35,
+          "INJLA": 0.0041,
+          "INVT": 0.1555,
+          "IPLMI": 0.2949,
+          "IPMI": 0.3773,
+          "IRBBB": 0.6666,
+          "ISCAL": 0.2293,
+          "ISCAN": 0.0187,
+          "ISCAS": 0.1284,
+          "ISCIL": 0.1958,
+          "ISCIN": 0.1237,
+          "ISCLA": 0.091,
+          "ISC_": 0.6699,
+          "IVCD": 0.1543,
+          "LAFB": 0.8413,
+          "LAO/LAE": 0.1281,
+          "LMI": 0.1042,
+          "LNGQT": 0.1299,
+          "LOWT": 0.1496,
+          "LPFB": 0.5897,
+          "LPR": 0.2042,
+          "LVH": 0.735,
+          "LVOLT": 0.1226,
+          "NDT": 0.4921,
+          "NORM": 0.9116,
+          "NST_": 0.1556,
+          "NT_": 0.1635,
+          "PAC": 0.4699,
+          "PACE": 0.7602,
+          "PMI": 0.0611,
+          "PRC(S)": 0.0034,
+          "PSVT": 0.1964,
+          "PVC": 0.8102,
+          "QWAVE": 0.1231,
+          "RAO/RAE": 0.2247,
+          "RVH": 0.2475,
+          "SARRH": 0.5384,
+          "SBRAD": 0.5668,
+          "SEHYP": 0.1727,
+          "SR": 0.9542,
+          "STACH": 0.7783,
+          "STD_": 0.2396,
+          "STE_": 0.0077,
+          "SVARR": 0.0708,
+          "SVTAC": 0.3347,
+          "TAB_": 0.0015,
+          "TRIGU": 0.0516,
+          "VCLVH": 0.2709,
+          "WPW": 0.3537
+        }
+      }
+    },
+    {
+      "name": "HL-Pruned-1.8K (v3 + S2)",
+      "category": "hl_pareto",
+      "bytes": 267824,
+      "kib": 261.5,
+      "fold10": {
+        "macro_auroc_all71": 0.9265,
+        "macro_auprc_all71": 0.3603,
+        "macro_brier_all71": 0.01637,
+        "macro_ece_all71": 0.0071,
+        "macro_auroc_super5": 0.9231,
+        "macro_auprc_super5": 0.8076,
+        "macro_brier_super5": 0.08417,
+        "macro_ece_super5": 0.02466,
+        "super5_auroc": {
+          "NORM": 0.9414,
+          "MI": 0.9162,
+          "STTC": 0.9344,
+          "CD": 0.9183,
+          "HYP": 0.9053
+        },
+        "super5_auprc": {
+          "NORM": 0.9123,
+          "MI": 0.801,
+          "STTC": 0.8156,
+          "CD": 0.8366,
+          "HYP": 0.6725
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.8538,
+          "MI": 0.7262,
+          "STTC": 0.7569,
+          "CD": 0.7485,
+          "HYP": 0.6206
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.9367,
+          "MI": 0.7545,
+          "STTC": 0.7889,
+          "CD": 0.7319,
+          "HYP": 0.6679
+        },
+        "macro_f1_super5_tuned": 0.7412,
+        "macro_f1_all71_tuned": 0.3545,
+        "macro_f1_all71_at_0.5": 0.2635,
+        "critical_auroc": {
+          "AFIB": 0.9849,
+          "AFLT": 0.9403,
+          "3AVB": 0.998,
+          "2AVB": 0.8917,
+          "CLBBB": 0.9967,
+          "CRBBB": 0.9983,
+          "AMI": 0.9174,
+          "IMI": 0.9165,
+          "ASMI": 0.9682,
+          "STE_": 0.8096,
+          "STD_": 0.8723,
+          "WPW": 0.95,
+          "LNGQT": 0.909,
+          "PACE": 0.9418,
+          "PVC": 0.9924
+        },
+        "critical_auprc": {
+          "AFIB": 0.9321,
+          "AFLT": 0.6769,
+          "3AVB": 0.35,
+          "2AVB": 0.0042,
+          "CLBBB": 0.9129,
+          "CRBBB": 0.9333,
+          "AMI": 0.2187,
+          "IMI": 0.6053,
+          "ASMI": 0.8049,
+          "STE_": 0.0051,
+          "STD_": 0.2416,
+          "WPW": 0.3655,
+          "LNGQT": 0.1271,
+          "PACE": 0.7939,
+          "PVC": 0.8142
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.9013,
+          "AFLT": 0.4286,
+          "3AVB": 0.5,
+          "2AVB": 0.0,
+          "CLBBB": 0.8519,
+          "CRBBB": 0.9259,
+          "AMI": 0.5429,
+          "IMI": 0.588,
+          "ASMI": 0.7607,
+          "STE_": 0.0,
+          "STD_": 0.5149,
+          "WPW": 0.5,
+          "LNGQT": 0.0909,
+          "PACE": 0.7143,
+          "PVC": 0.9474
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9539,
+          "AFLT": 0.8571,
+          "3AVB": 1.0,
+          "2AVB": 0.0,
+          "CLBBB": 0.9815,
+          "CRBBB": 1.0,
+          "AMI": 0.5714,
+          "IMI": 0.5318,
+          "ASMI": 0.8419,
+          "STE_": 0.0,
+          "STD_": 0.3366,
+          "WPW": 0.625,
+          "LNGQT": 0.4545,
+          "PACE": 0.8571,
+          "PVC": 0.9912
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.9647,
+          "2AVB": 0.8917,
+          "3AVB": 0.998,
+          "ABQRS": 0.8107,
+          "AFIB": 0.9849,
+          "AFLT": 0.9403,
+          "ALMI": 0.9522,
+          "AMI": 0.9174,
+          "ANEUR": 0.935,
+          "ASMI": 0.9682,
+          "BIGU": 0.9869,
+          "CLBBB": 0.9967,
+          "CRBBB": 0.9983,
+          "DIG": 0.8542,
+          "EL": 0.8571,
+          "HVOLT": 0.9514,
+          "ILBBB": 0.8772,
+          "ILMI": 0.9546,
+          "IMI": 0.9165,
+          "INJAL": 0.9736,
+          "INJAS": 0.9815,
+          "INJIL": 0.9731,
+          "INJIN": 0.9998,
+          "INJLA": 0.8837,
+          "INVT": 0.9516,
+          "IPLMI": 0.9249,
+          "IPMI": 0.9033,
+          "IRBBB": 0.977,
+          "ISCAL": 0.9299,
+          "ISCAN": 0.8905,
+          "ISCAS": 0.9481,
+          "ISCIL": 0.9448,
+          "ISCIN": 0.9288,
+          "ISCLA": 0.939,
+          "ISC_": 0.9644,
+          "IVCD": 0.7683,
+          "LAFB": 0.981,
+          "LAO/LAE": 0.8583,
+          "LMI": 0.8918,
+          "LNGQT": 0.909,
+          "LOWT": 0.9185,
+          "LPFB": 0.9929,
+          "LPR": 0.9692,
+          "LVH": 0.9552,
+          "LVOLT": 0.9549,
+          "NDT": 0.926,
+          "NORM": 0.9414,
+          "NST_": 0.8348,
+          "NT_": 0.9031,
+          "PAC": 0.9774,
+          "PACE": 0.9418,
+          "PMI": 0.9877,
+          "PRC(S)": 0.9472,
+          "PSVT": 0.9959,
+          "PVC": 0.9924,
+          "QWAVE": 0.8222,
+          "RAO/RAE": 0.9769,
+          "RVH": 0.9017,
+          "SARRH": 0.9631,
+          "SBRAD": 0.953,
+          "SEHYP": 0.9451,
+          "SR": 0.9072,
+          "STACH": 0.9846,
+          "STD_": 0.8723,
+          "STE_": 0.8096,
+          "SVARR": 0.8869,
+          "SVTAC": 0.9964,
+          "TAB_": 0.412,
+          "TRIGU": 0.9806,
+          "VCLVH": 0.9021,
+          "WPW": 0.95
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.5006,
+          "2AVB": 0.0042,
+          "3AVB": 0.35,
+          "ABQRS": 0.4765,
+          "AFIB": 0.9321,
+          "AFLT": 0.6769,
+          "ALMI": 0.4095,
+          "AMI": 0.2187,
+          "ANEUR": 0.0612,
+          "ASMI": 0.8049,
+          "BIGU": 0.3903,
+          "CLBBB": 0.9129,
+          "CRBBB": 0.9333,
+          "DIG": 0.2863,
+          "EL": 0.026,
+          "HVOLT": 0.0386,
+          "ILBBB": 0.2463,
+          "ILMI": 0.4943,
+          "IMI": 0.6053,
+          "INJAL": 0.4251,
+          "INJAS": 0.4523,
+          "INJIL": 0.0269,
+          "INJIN": 0.8333,
+          "INJLA": 0.0057,
+          "INVT": 0.1533,
+          "IPLMI": 0.3121,
+          "IPMI": 0.372,
+          "IRBBB": 0.7138,
+          "ISCAL": 0.2481,
+          "ISCAN": 0.0145,
+          "ISCAS": 0.1409,
+          "ISCIL": 0.2111,
+          "ISCIN": 0.1337,
+          "ISCLA": 0.1135,
+          "ISC_": 0.6862,
+          "IVCD": 0.1578,
+          "LAFB": 0.8513,
+          "LAO/LAE": 0.1448,
+          "LMI": 0.1163,
+          "LNGQT": 0.1271,
+          "LOWT": 0.1599,
+          "LPFB": 0.5968,
+          "LPR": 0.2189,
+          "LVH": 0.7386,
+          "LVOLT": 0.1224,
+          "NDT": 0.5081,
+          "NORM": 0.9123,
+          "NST_": 0.1501,
+          "NT_": 0.1582,
+          "PAC": 0.434,
+          "PACE": 0.7939,
+          "PMI": 0.0519,
+          "PRC(S)": 0.0085,
+          "PSVT": 0.1838,
+          "PVC": 0.8142,
+          "QWAVE": 0.1344,
+          "RAO/RAE": 0.3389,
+          "RVH": 0.2377,
+          "SARRH": 0.5423,
+          "SBRAD": 0.5789,
+          "SEHYP": 0.2541,
+          "SR": 0.9578,
+          "STACH": 0.8281,
+          "STD_": 0.2416,
+          "STE_": 0.0051,
+          "SVARR": 0.1106,
+          "SVTAC": 0.1963,
+          "TAB_": 0.0015,
+          "TRIGU": 0.0492,
+          "VCLVH": 0.2795,
+          "WPW": 0.3655
+        }
+      }
+    },
+    {
+      "name": "HL-Pruned-3.0K (v3 + S2)",
+      "category": "hl_pareto",
+      "bytes": 372880,
+      "kib": 364.1,
+      "fold10": {
+        "macro_auroc_all71": 0.9262,
+        "macro_auprc_all71": 0.3668,
+        "macro_brier_all71": 0.01629,
+        "macro_ece_all71": 0.00709,
+        "macro_auroc_super5": 0.9239,
+        "macro_auprc_super5": 0.8087,
+        "macro_brier_super5": 0.08396,
+        "macro_ece_super5": 0.02378,
+        "super5_auroc": {
+          "NORM": 0.9416,
+          "MI": 0.9173,
+          "STTC": 0.9341,
+          "CD": 0.9176,
+          "HYP": 0.9086
+        },
+        "super5_auprc": {
+          "NORM": 0.9113,
+          "MI": 0.8036,
+          "STTC": 0.8161,
+          "CD": 0.8355,
+          "HYP": 0.677
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.8548,
+          "MI": 0.7281,
+          "STTC": 0.7612,
+          "CD": 0.7441,
+          "HYP": 0.618
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.9356,
+          "MI": 0.7545,
+          "STTC": 0.8292,
+          "CD": 0.7036,
+          "HYP": 0.6145
+        },
+        "macro_f1_super5_tuned": 0.7413,
+        "macro_f1_all71_tuned": 0.3522,
+        "macro_f1_all71_at_0.5": 0.271,
+        "critical_auroc": {
+          "AFIB": 0.9834,
+          "AFLT": 0.9158,
+          "3AVB": 0.9989,
+          "2AVB": 0.9345,
+          "CLBBB": 0.9953,
+          "CRBBB": 0.9983,
+          "AMI": 0.92,
+          "IMI": 0.9195,
+          "ASMI": 0.9661,
+          "STE_": 0.7564,
+          "STD_": 0.8689,
+          "WPW": 0.9656,
+          "LNGQT": 0.8864,
+          "PACE": 0.9167,
+          "PVC": 0.9923
+        },
+        "critical_auprc": {
+          "AFIB": 0.9298,
+          "AFLT": 0.6957,
+          "3AVB": 0.4167,
+          "2AVB": 0.0069,
+          "CLBBB": 0.9131,
+          "CRBBB": 0.9331,
+          "AMI": 0.2398,
+          "IMI": 0.6207,
+          "ASMI": 0.8013,
+          "STE_": 0.0045,
+          "STD_": 0.2398,
+          "WPW": 0.3668,
+          "LNGQT": 0.1258,
+          "PACE": 0.7736,
+          "PVC": 0.8104
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.8816,
+          "AFLT": 0.4286,
+          "3AVB": 0.5,
+          "2AVB": 0.0,
+          "CLBBB": 0.7963,
+          "CRBBB": 0.9074,
+          "AMI": 0.5714,
+          "IMI": 0.6404,
+          "ASMI": 0.7521,
+          "STE_": 0.0,
+          "STD_": 0.4752,
+          "WPW": 0.5,
+          "LNGQT": 0.0909,
+          "PACE": 0.7143,
+          "PVC": 0.9737
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9605,
+          "AFLT": 0.8571,
+          "3AVB": 1.0,
+          "2AVB": 0.0,
+          "CLBBB": 0.9815,
+          "CRBBB": 1.0,
+          "AMI": 0.6,
+          "IMI": 0.5581,
+          "ASMI": 0.8419,
+          "STE_": 0.0,
+          "STD_": 0.3663,
+          "WPW": 0.625,
+          "LNGQT": 0.4545,
+          "PACE": 0.8929,
+          "PVC": 0.9912
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.9644,
+          "2AVB": 0.9345,
+          "3AVB": 0.9989,
+          "ABQRS": 0.811,
+          "AFIB": 0.9834,
+          "AFLT": 0.9158,
+          "ALMI": 0.956,
+          "AMI": 0.92,
+          "ANEUR": 0.9334,
+          "ASMI": 0.9661,
+          "BIGU": 0.9844,
+          "CLBBB": 0.9953,
+          "CRBBB": 0.9983,
+          "DIG": 0.8654,
+          "EL": 0.862,
+          "HVOLT": 0.9462,
+          "ILBBB": 0.8765,
+          "ILMI": 0.9584,
+          "IMI": 0.9195,
+          "INJAL": 0.9732,
+          "INJAS": 0.9841,
+          "INJIL": 0.969,
+          "INJIN": 1.0,
+          "INJLA": 0.8147,
+          "INVT": 0.9513,
+          "IPLMI": 0.8863,
+          "IPMI": 0.9326,
+          "IRBBB": 0.9752,
+          "ISCAL": 0.9326,
+          "ISCAN": 0.9069,
+          "ISCAS": 0.9476,
+          "ISCIL": 0.9391,
+          "ISCIN": 0.9256,
+          "ISCLA": 0.9356,
+          "ISC_": 0.9647,
+          "IVCD": 0.7678,
+          "LAFB": 0.9789,
+          "LAO/LAE": 0.8687,
+          "LMI": 0.9032,
+          "LNGQT": 0.8864,
+          "LOWT": 0.9212,
+          "LPFB": 0.9935,
+          "LPR": 0.9687,
+          "LVH": 0.9552,
+          "LVOLT": 0.9619,
+          "NDT": 0.9268,
+          "NORM": 0.9416,
+          "NST_": 0.8343,
+          "NT_": 0.9055,
+          "PAC": 0.9767,
+          "PACE": 0.9167,
+          "PMI": 0.9925,
+          "PRC(S)": 0.9536,
+          "PSVT": 0.9975,
+          "PVC": 0.9923,
+          "QWAVE": 0.8287,
+          "RAO/RAE": 0.9701,
+          "RVH": 0.8983,
+          "SARRH": 0.9635,
+          "SBRAD": 0.9499,
+          "SEHYP": 0.9654,
+          "SR": 0.9084,
+          "STACH": 0.9846,
+          "STD_": 0.8689,
+          "STE_": 0.7564,
+          "SVARR": 0.8965,
+          "SVTAC": 0.9961,
+          "TAB_": 0.4538,
+          "TRIGU": 0.9727,
+          "VCLVH": 0.9077,
+          "WPW": 0.9656
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.5057,
+          "2AVB": 0.0069,
+          "3AVB": 0.4167,
+          "ABQRS": 0.4785,
+          "AFIB": 0.9298,
+          "AFLT": 0.6957,
+          "ALMI": 0.4183,
+          "AMI": 0.2398,
+          "ANEUR": 0.065,
+          "ASMI": 0.8013,
+          "BIGU": 0.3931,
+          "CLBBB": 0.9131,
+          "CRBBB": 0.9331,
+          "DIG": 0.3219,
+          "EL": 0.0276,
+          "HVOLT": 0.039,
+          "ILBBB": 0.268,
+          "ILMI": 0.528,
+          "IMI": 0.6207,
+          "INJAL": 0.4135,
+          "INJAS": 0.4756,
+          "INJIL": 0.0214,
+          "INJIN": 1.0,
+          "INJLA": 0.0036,
+          "INVT": 0.15,
+          "IPLMI": 0.3117,
+          "IPMI": 0.1968,
+          "IRBBB": 0.7003,
+          "ISCAL": 0.2484,
+          "ISCAN": 0.014,
+          "ISCAS": 0.1372,
+          "ISCIL": 0.2268,
+          "ISCIN": 0.1509,
+          "ISCLA": 0.154,
+          "ISC_": 0.6889,
+          "IVCD": 0.1626,
+          "LAFB": 0.8543,
+          "LAO/LAE": 0.1556,
+          "LMI": 0.1346,
+          "LNGQT": 0.1258,
+          "LOWT": 0.1574,
+          "LPFB": 0.6183,
+          "LPR": 0.2195,
+          "LVH": 0.7421,
+          "LVOLT": 0.1249,
+          "NDT": 0.5049,
+          "NORM": 0.9113,
+          "NST_": 0.1487,
+          "NT_": 0.1571,
+          "PAC": 0.4271,
+          "PACE": 0.7736,
+          "PMI": 0.0855,
+          "PRC(S)": 0.0097,
+          "PSVT": 0.2576,
+          "PVC": 0.8104,
+          "QWAVE": 0.1325,
+          "RAO/RAE": 0.3534,
+          "RVH": 0.2822,
+          "SARRH": 0.5358,
+          "SBRAD": 0.5674,
+          "SEHYP": 0.2565,
+          "SR": 0.9598,
+          "STACH": 0.8545,
+          "STD_": 0.2398,
+          "STE_": 0.0045,
+          "SVARR": 0.0861,
+          "SVTAC": 0.1963,
+          "TAB_": 0.0017,
+          "TRIGU": 0.0449,
+          "VCLVH": 0.2823,
+          "WPW": 0.3668
+        }
+      }
+    },
+    {
+      "name": "HL-ECG Std12 v3 (INT8)",
+      "category": "hl_pareto",
+      "bytes": 521224,
+      "kib": 509.0,
+      "fold10": {
+        "macro_auroc_all71": 0.925,
+        "macro_auprc_all71": 0.3673,
+        "macro_brier_all71": 0.01626,
+        "macro_ece_all71": 0.00684,
+        "macro_auroc_super5": 0.9246,
+        "macro_auprc_super5": 0.8097,
+        "macro_brier_super5": 0.08377,
+        "macro_ece_super5": 0.02317,
+        "super5_auroc": {
+          "NORM": 0.9418,
+          "MI": 0.9181,
+          "STTC": 0.9344,
+          "CD": 0.9172,
+          "HYP": 0.9114
+        },
+        "super5_auprc": {
+          "NORM": 0.9116,
+          "MI": 0.8044,
+          "STTC": 0.8169,
+          "CD": 0.836,
+          "HYP": 0.6794
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.8602,
+          "MI": 0.7288,
+          "STTC": 0.7591,
+          "CD": 0.7528,
+          "HYP": 0.6221
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.9232,
+          "MI": 0.7327,
+          "STTC": 0.8196,
+          "CD": 0.752,
+          "HYP": 0.6756
+        },
+        "macro_f1_super5_tuned": 0.7446,
+        "macro_f1_all71_tuned": 0.3563,
+        "macro_f1_all71_at_0.5": 0.2783,
+        "critical_auroc": {
+          "AFIB": 0.9836,
+          "AFLT": 0.894,
+          "3AVB": 0.9989,
+          "2AVB": 0.9213,
+          "CLBBB": 0.9952,
+          "CRBBB": 0.9983,
+          "AMI": 0.9207,
+          "IMI": 0.9207,
+          "ASMI": 0.9664,
+          "STE_": 0.7907,
+          "STD_": 0.8711,
+          "WPW": 0.9658,
+          "LNGQT": 0.8871,
+          "PACE": 0.9269,
+          "PVC": 0.9921
+        },
+        "critical_auprc": {
+          "AFIB": 0.9304,
+          "AFLT": 0.7362,
+          "3AVB": 0.4167,
+          "2AVB": 0.0057,
+          "CLBBB": 0.913,
+          "CRBBB": 0.9343,
+          "AMI": 0.2438,
+          "IMI": 0.6243,
+          "ASMI": 0.8034,
+          "STE_": 0.0051,
+          "STD_": 0.237,
+          "WPW": 0.3668,
+          "LNGQT": 0.1315,
+          "PACE": 0.7684,
+          "PVC": 0.8069
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.8816,
+          "AFLT": 0.5714,
+          "3AVB": 0.5,
+          "2AVB": 0.0,
+          "CLBBB": 0.7963,
+          "CRBBB": 0.9259,
+          "AMI": 0.6,
+          "IMI": 0.6292,
+          "ASMI": 0.7564,
+          "STE_": 0.0,
+          "STD_": 0.4653,
+          "WPW": 0.375,
+          "LNGQT": 0.0909,
+          "PACE": 0.6786,
+          "PVC": 0.9649
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9605,
+          "AFLT": 0.8571,
+          "3AVB": 1.0,
+          "2AVB": 0.0,
+          "CLBBB": 0.9815,
+          "CRBBB": 1.0,
+          "AMI": 0.6,
+          "IMI": 0.5581,
+          "ASMI": 0.8462,
+          "STE_": 0.0,
+          "STD_": 0.3663,
+          "WPW": 0.625,
+          "LNGQT": 0.4545,
+          "PACE": 0.8571,
+          "PVC": 0.9912
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.964,
+          "2AVB": 0.9213,
+          "3AVB": 0.9989,
+          "ABQRS": 0.8128,
+          "AFIB": 0.9836,
+          "AFLT": 0.894,
+          "ALMI": 0.958,
+          "AMI": 0.9207,
+          "ANEUR": 0.933,
+          "ASMI": 0.9664,
+          "BIGU": 0.9853,
+          "CLBBB": 0.9952,
+          "CRBBB": 0.9983,
+          "DIG": 0.8562,
+          "EL": 0.8613,
+          "HVOLT": 0.9426,
+          "ILBBB": 0.8761,
+          "ILMI": 0.9593,
+          "IMI": 0.9207,
+          "INJAL": 0.9768,
+          "INJAS": 0.9855,
+          "INJIL": 0.9727,
+          "INJIN": 1.0,
+          "INJLA": 0.8388,
+          "INVT": 0.9521,
+          "IPLMI": 0.7631,
+          "IPMI": 0.9185,
+          "IRBBB": 0.9732,
+          "ISCAL": 0.9345,
+          "ISCAN": 0.9144,
+          "ISCAS": 0.9446,
+          "ISCIL": 0.9392,
+          "ISCIN": 0.9202,
+          "ISCLA": 0.938,
+          "ISC_": 0.965,
+          "IVCD": 0.7693,
+          "LAFB": 0.9806,
+          "LAO/LAE": 0.8731,
+          "LMI": 0.9022,
+          "LNGQT": 0.8871,
+          "LOWT": 0.9215,
+          "LPFB": 0.9938,
+          "LPR": 0.9685,
+          "LVH": 0.9531,
+          "LVOLT": 0.9634,
+          "NDT": 0.9266,
+          "NORM": 0.9418,
+          "NST_": 0.8307,
+          "NT_": 0.9042,
+          "PAC": 0.9761,
+          "PACE": 0.9269,
+          "PMI": 0.9911,
+          "PRC(S)": 0.9586,
+          "PSVT": 0.9968,
+          "PVC": 0.9921,
+          "QWAVE": 0.8269,
+          "RAO/RAE": 0.9718,
+          "RVH": 0.8977,
+          "SARRH": 0.9622,
+          "SBRAD": 0.9495,
+          "SEHYP": 0.9722,
+          "SR": 0.9087,
+          "STACH": 0.9848,
+          "STD_": 0.8711,
+          "STE_": 0.7907,
+          "SVARR": 0.8892,
+          "SVTAC": 0.997,
+          "TAB_": 0.4724,
+          "TRIGU": 0.9688,
+          "VCLVH": 0.9061,
+          "WPW": 0.9658
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.5123,
+          "2AVB": 0.0057,
+          "3AVB": 0.4167,
+          "ABQRS": 0.48,
+          "AFIB": 0.9304,
+          "AFLT": 0.7362,
+          "ALMI": 0.41,
+          "AMI": 0.2438,
+          "ANEUR": 0.068,
+          "ASMI": 0.8034,
+          "BIGU": 0.3881,
+          "CLBBB": 0.913,
+          "CRBBB": 0.9343,
+          "DIG": 0.3103,
+          "EL": 0.0255,
+          "HVOLT": 0.0428,
+          "ILBBB": 0.2403,
+          "ILMI": 0.5427,
+          "IMI": 0.6243,
+          "INJAL": 0.4294,
+          "INJAS": 0.4796,
+          "INJIL": 0.0243,
+          "INJIN": 1.0,
+          "INJLA": 0.0041,
+          "INVT": 0.1528,
+          "IPLMI": 0.2775,
+          "IPMI": 0.1942,
+          "IRBBB": 0.7024,
+          "ISCAL": 0.2479,
+          "ISCAN": 0.015,
+          "ISCAS": 0.1352,
+          "ISCIL": 0.2342,
+          "ISCIN": 0.1379,
+          "ISCLA": 0.1602,
+          "ISC_": 0.6894,
+          "IVCD": 0.1738,
+          "LAFB": 0.8539,
+          "LAO/LAE": 0.1576,
+          "LMI": 0.134,
+          "LNGQT": 0.1315,
+          "LOWT": 0.1525,
+          "LPFB": 0.6262,
+          "LPR": 0.2197,
+          "LVH": 0.7431,
+          "LVOLT": 0.1251,
+          "NDT": 0.5053,
+          "NORM": 0.9116,
+          "NST_": 0.1481,
+          "NT_": 0.1466,
+          "PAC": 0.4331,
+          "PACE": 0.7684,
+          "PMI": 0.0777,
+          "PRC(S)": 0.0109,
+          "PSVT": 0.1714,
+          "PVC": 0.8069,
+          "QWAVE": 0.1288,
+          "RAO/RAE": 0.3586,
+          "RVH": 0.2836,
+          "SARRH": 0.5527,
+          "SBRAD": 0.5665,
+          "SEHYP": 0.2581,
+          "SR": 0.9599,
+          "STACH": 0.8592,
+          "STD_": 0.237,
+          "STE_": 0.0051,
+          "SVARR": 0.0781,
+          "SVTAC": 0.281,
+          "TAB_": 0.0017,
+          "TRIGU": 0.0463,
+          "VCLVH": 0.2865,
+          "WPW": 0.3668
+        }
+      }
+    }
+  ],
+  "baselines_fold10_full": {
+    "resnet_s23": {
+      "bytes": 779884,
+      "fold10_super5": {
+        "macro_auroc_super5": 0.921,
+        "macro_auprc_super5": 0.8017,
+        "macro_brier_super5": 0.08573,
+        "macro_ece_super5": 0.02395,
+        "macro_f1_super5": 0.7367,
+        "super5_auroc": {
+          "NORM": 0.9426,
+          "MI": 0.9194,
+          "STTC": 0.9281,
+          "CD": 0.9118,
+          "HYP": 0.9034
+        },
+        "super5_auprc": {
+          "NORM": 0.9182,
+          "MI": 0.7975,
+          "STTC": 0.8077,
+          "CD": 0.8063,
+          "HYP": 0.679
+        }
+      }
+    },
+    "ecg_founder_all71": {
+      "bytes": 123743981,
+      "fold10_all71_at_0.5": {
+        "macro_auroc_all71": 0.8907,
+        "macro_auprc_all71": 0.2437,
+        "macro_brier_all71": 0.06119,
+        "macro_ece_all71": 0.09329,
+        "macro_f1_all71": 0.2279,
+        "critical_auroc": {
+          "AFIB": 0.9705,
+          "AFLT": 0.9328,
+          "3AVB": 0.9913,
+          "2AVB": 0.9731,
+          "CLBBB": 0.9947,
+          "CRBBB": 0.9958,
+          "AMI": 0.8585,
+          "IMI": 0.9035,
+          "ASMI": 0.9597,
+          "STE_": 0.786,
+          "STD_": 0.805,
+          "WPW": 0.783,
+          "LNGQT": 0.7985,
+          "PACE": 0.9334,
+          "PVC": 0.9311
+        },
+        "critical_auprc": {
+          "AFIB": 0.674,
+          "AFLT": 0.4508,
+          "3AVB": 0.0728,
+          "2AVB": 0.0167,
+          "CLBBB": 0.8443,
+          "CRBBB": 0.7635,
+          "AMI": 0.0858,
+          "IMI": 0.5567,
+          "ASMI": 0.735,
+          "STE_": 0.005,
+          "STD_": 0.1398,
+          "WPW": 0.1635,
+          "LNGQT": 0.0574,
+          "PACE": 0.6057,
+          "PVC": 0.4083
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9145,
+          "AFLT": 0.7143,
+          "3AVB": 1.0,
+          "2AVB": 1.0,
+          "CLBBB": 0.9815,
+          "CRBBB": 1.0,
+          "AMI": 0.3714,
+          "IMI": 0.4831,
+          "ASMI": 0.7521,
+          "STE_": 0.0,
+          "STD_": 0.1782,
+          "WPW": 0.625,
+          "LNGQT": 0.5455,
+          "PACE": 0.8571,
+          "PVC": 0.6404
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.9547,
+          "2AVB": 0.9731,
+          "3AVB": 0.9913,
+          "ABQRS": 0.7943,
+          "AFIB": 0.9705,
+          "AFLT": 0.9328,
+          "ALMI": 0.912,
+          "AMI": 0.8585,
+          "ANEUR": 0.8958,
+          "ASMI": 0.9597,
+          "BIGU": 0.9725,
+          "CLBBB": 0.9947,
+          "CRBBB": 0.9958,
+          "DIG": 0.8898,
+          "EL": 0.9383,
+          "HVOLT": 0.8289,
+          "ILBBB": 0.9374,
+          "ILMI": 0.9256,
+          "IMI": 0.9035,
+          "INJAL": 0.9563,
+          "INJAS": 0.9716,
+          "INJIL": 0.9429,
+          "INJIN": 0.9506,
+          "INJLA": 0.7782,
+          "INVT": 0.926,
+          "IPLMI": 0.8633,
+          "IPMI": 0.7939,
+          "IRBBB": 0.9595,
+          "ISCAL": 0.9197,
+          "ISCAN": 0.8159,
+          "ISCAS": 0.9216,
+          "ISCIL": 0.9465,
+          "ISCIN": 0.9147,
+          "ISCLA": 0.8606,
+          "ISC_": 0.9239,
+          "IVCD": 0.7372,
+          "LAFB": 0.9725,
+          "LAO/LAE": 0.8476,
+          "LMI": 0.8676,
+          "LNGQT": 0.7985,
+          "LOWT": 0.8963,
+          "LPFB": 0.9907,
+          "LPR": 0.9577,
+          "LVH": 0.8555,
+          "LVOLT": 0.8212,
+          "NDT": 0.8867,
+          "NORM": 0.9248,
+          "NST_": 0.8445,
+          "NT_": 0.8601,
+          "PAC": 0.7989,
+          "PACE": 0.9334,
+          "PMI": 0.9415,
+          "PRC(S)": 0.7961,
+          "PSVT": 0.9957,
+          "PVC": 0.9311,
+          "QWAVE": 0.8421,
+          "RAO/RAE": 0.8489,
+          "RVH": 0.9475,
+          "SARRH": 0.7502,
+          "SBRAD": 0.9384,
+          "SEHYP": 0.9699,
+          "SR": 0.8522,
+          "STACH": 0.9608,
+          "STD_": 0.805,
+          "STE_": 0.786,
+          "SVARR": 0.8789,
+          "SVTAC": 0.9907,
+          "TAB_": 0.4957,
+          "TRIGU": 0.9372,
+          "VCLVH": 0.7195,
+          "WPW": 0.783
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.5319,
+          "2AVB": 0.0167,
+          "3AVB": 0.0728,
+          "ABQRS": 0.393,
+          "AFIB": 0.674,
+          "AFLT": 0.4508,
+          "ALMI": 0.2301,
+          "AMI": 0.0858,
+          "ANEUR": 0.0831,
+          "ASMI": 0.735,
+          "BIGU": 0.2016,
+          "CLBBB": 0.8443,
+          "CRBBB": 0.7635,
+          "DIG": 0.0462,
+          "EL": 0.043,
+          "HVOLT": 0.0133,
+          "ILBBB": 0.1378,
+          "ILMI": 0.371,
+          "IMI": 0.5567,
+          "INJAL": 0.1376,
+          "INJAS": 0.267,
+          "INJIL": 0.0127,
+          "INJIN": 0.0141,
+          "INJLA": 0.003,
+          "INVT": 0.109,
+          "IPLMI": 0.0266,
+          "IPMI": 0.0084,
+          "IRBBB": 0.6453,
+          "ISCAL": 0.1857,
+          "ISCAN": 0.0229,
+          "ISCAS": 0.0875,
+          "ISCIL": 0.0988,
+          "ISCIN": 0.0994,
+          "ISCLA": 0.0355,
+          "ISC_": 0.4904,
+          "IVCD": 0.1205,
+          "LAFB": 0.7073,
+          "LAO/LAE": 0.098,
+          "LMI": 0.0498,
+          "LNGQT": 0.0574,
+          "LOWT": 0.0911,
+          "LPFB": 0.4959,
+          "LPR": 0.2365,
+          "LVH": 0.4806,
+          "LVOLT": 0.0287,
+          "NDT": 0.3618,
+          "NORM": 0.8879,
+          "NST_": 0.1354,
+          "NT_": 0.1026,
+          "PAC": 0.0674,
+          "PACE": 0.6057,
+          "PMI": 0.1289,
+          "PRC(S)": 0.0022,
+          "PSVT": 0.5476,
+          "PVC": 0.4083,
+          "QWAVE": 0.1269,
+          "RAO/RAE": 0.2155,
+          "RVH": 0.0936,
+          "SARRH": 0.0938,
+          "SBRAD": 0.3014,
+          "SEHYP": 0.0224,
+          "SR": 0.9335,
+          "STACH": 0.7925,
+          "STD_": 0.1398,
+          "STE_": 0.005,
+          "SVARR": 0.0834,
+          "SVTAC": 0.0878,
+          "TAB_": 0.0044,
+          "TRIGU": 0.0149,
+          "VCLVH": 0.1185,
+          "WPW": 0.1635
+        }
+      },
+      "fold10_all71_dev_tuned_thr": {
+        "macro_auroc_all71": 0.8907,
+        "macro_auprc_all71": 0.2437,
+        "macro_brier_all71": 0.06119,
+        "macro_ece_all71": 0.09329,
+        "macro_f1_all71": 0.2518,
+        "critical_auroc": {
+          "AFIB": 0.9705,
+          "AFLT": 0.9328,
+          "3AVB": 0.9913,
+          "2AVB": 0.9731,
+          "CLBBB": 0.9947,
+          "CRBBB": 0.9958,
+          "AMI": 0.8585,
+          "IMI": 0.9035,
+          "ASMI": 0.9597,
+          "STE_": 0.786,
+          "STD_": 0.805,
+          "WPW": 0.783,
+          "LNGQT": 0.7985,
+          "PACE": 0.9334,
+          "PVC": 0.9311
+        },
+        "critical_auprc": {
+          "AFIB": 0.674,
+          "AFLT": 0.4508,
+          "3AVB": 0.0728,
+          "2AVB": 0.0167,
+          "CLBBB": 0.8443,
+          "CRBBB": 0.7635,
+          "AMI": 0.0858,
+          "IMI": 0.5567,
+          "ASMI": 0.735,
+          "STE_": 0.005,
+          "STD_": 0.1398,
+          "WPW": 0.1635,
+          "LNGQT": 0.0574,
+          "PACE": 0.6057,
+          "PVC": 0.4083
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9145,
+          "AFLT": 0.7143,
+          "3AVB": 1.0,
+          "2AVB": 1.0,
+          "CLBBB": 0.9815,
+          "CRBBB": 1.0,
+          "AMI": 0.3714,
+          "IMI": 0.4831,
+          "ASMI": 0.7521,
+          "STE_": 0.0,
+          "STD_": 0.1782,
+          "WPW": 0.625,
+          "LNGQT": 0.5455,
+          "PACE": 0.8571,
+          "PVC": 0.6404
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.9547,
+          "2AVB": 0.9731,
+          "3AVB": 0.9913,
+          "ABQRS": 0.7943,
+          "AFIB": 0.9705,
+          "AFLT": 0.9328,
+          "ALMI": 0.912,
+          "AMI": 0.8585,
+          "ANEUR": 0.8958,
+          "ASMI": 0.9597,
+          "BIGU": 0.9725,
+          "CLBBB": 0.9947,
+          "CRBBB": 0.9958,
+          "DIG": 0.8898,
+          "EL": 0.9383,
+          "HVOLT": 0.8289,
+          "ILBBB": 0.9374,
+          "ILMI": 0.9256,
+          "IMI": 0.9035,
+          "INJAL": 0.9563,
+          "INJAS": 0.9716,
+          "INJIL": 0.9429,
+          "INJIN": 0.9506,
+          "INJLA": 0.7782,
+          "INVT": 0.926,
+          "IPLMI": 0.8633,
+          "IPMI": 0.7939,
+          "IRBBB": 0.9595,
+          "ISCAL": 0.9197,
+          "ISCAN": 0.8159,
+          "ISCAS": 0.9216,
+          "ISCIL": 0.9465,
+          "ISCIN": 0.9147,
+          "ISCLA": 0.8606,
+          "ISC_": 0.9239,
+          "IVCD": 0.7372,
+          "LAFB": 0.9725,
+          "LAO/LAE": 0.8476,
+          "LMI": 0.8676,
+          "LNGQT": 0.7985,
+          "LOWT": 0.8963,
+          "LPFB": 0.9907,
+          "LPR": 0.9577,
+          "LVH": 0.8555,
+          "LVOLT": 0.8212,
+          "NDT": 0.8867,
+          "NORM": 0.9248,
+          "NST_": 0.8445,
+          "NT_": 0.8601,
+          "PAC": 0.7989,
+          "PACE": 0.9334,
+          "PMI": 0.9415,
+          "PRC(S)": 0.7961,
+          "PSVT": 0.9957,
+          "PVC": 0.9311,
+          "QWAVE": 0.8421,
+          "RAO/RAE": 0.8489,
+          "RVH": 0.9475,
+          "SARRH": 0.7502,
+          "SBRAD": 0.9384,
+          "SEHYP": 0.9699,
+          "SR": 0.8522,
+          "STACH": 0.9608,
+          "STD_": 0.805,
+          "STE_": 0.786,
+          "SVARR": 0.8789,
+          "SVTAC": 0.9907,
+          "TAB_": 0.4957,
+          "TRIGU": 0.9372,
+          "VCLVH": 0.7195,
+          "WPW": 0.783
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.5319,
+          "2AVB": 0.0167,
+          "3AVB": 0.0728,
+          "ABQRS": 0.393,
+          "AFIB": 0.674,
+          "AFLT": 0.4508,
+          "ALMI": 0.2301,
+          "AMI": 0.0858,
+          "ANEUR": 0.0831,
+          "ASMI": 0.735,
+          "BIGU": 0.2016,
+          "CLBBB": 0.8443,
+          "CRBBB": 0.7635,
+          "DIG": 0.0462,
+          "EL": 0.043,
+          "HVOLT": 0.0133,
+          "ILBBB": 0.1378,
+          "ILMI": 0.371,
+          "IMI": 0.5567,
+          "INJAL": 0.1376,
+          "INJAS": 0.267,
+          "INJIL": 0.0127,
+          "INJIN": 0.0141,
+          "INJLA": 0.003,
+          "INVT": 0.109,
+          "IPLMI": 0.0266,
+          "IPMI": 0.0084,
+          "IRBBB": 0.6453,
+          "ISCAL": 0.1857,
+          "ISCAN": 0.0229,
+          "ISCAS": 0.0875,
+          "ISCIL": 0.0988,
+          "ISCIN": 0.0994,
+          "ISCLA": 0.0355,
+          "ISC_": 0.4904,
+          "IVCD": 0.1205,
+          "LAFB": 0.7073,
+          "LAO/LAE": 0.098,
+          "LMI": 0.0498,
+          "LNGQT": 0.0574,
+          "LOWT": 0.0911,
+          "LPFB": 0.4959,
+          "LPR": 0.2365,
+          "LVH": 0.4806,
+          "LVOLT": 0.0287,
+          "NDT": 0.3618,
+          "NORM": 0.8879,
+          "NST_": 0.1354,
+          "NT_": 0.1026,
+          "PAC": 0.0674,
+          "PACE": 0.6057,
+          "PMI": 0.1289,
+          "PRC(S)": 0.0022,
+          "PSVT": 0.5476,
+          "PVC": 0.4083,
+          "QWAVE": 0.1269,
+          "RAO/RAE": 0.2155,
+          "RVH": 0.0936,
+          "SARRH": 0.0938,
+          "SBRAD": 0.3014,
+          "SEHYP": 0.0224,
+          "SR": 0.9335,
+          "STACH": 0.7925,
+          "STD_": 0.1398,
+          "STE_": 0.005,
+          "SVARR": 0.0834,
+          "SVTAC": 0.0878,
+          "TAB_": 0.0044,
+          "TRIGU": 0.0149,
+          "VCLVH": 0.1185,
+          "WPW": 0.1635
+        }
+      }
+    },
+    "supervised_resnet1d_76": {
+      "meta": {
+        "model": "Supervised ResNet1D-76 (PyTorch, same Folds 1-8 split)",
+        "n_params": 3137740,
+        "fp32_bytes": 12550960,
+        "int8_equiv_bytes": 3137740,
+        "train_seconds_rtx5060": 269.0,
+        "best_epoch": 26,
+        "cpu_single_ms": 41.78,
+        "dev_fold9": {
+          "macro_auroc_all71": 0.9228
+        },
+        "locked_fold10": {
+          "macro_auroc_all71": 0.9135,
+          "macro_auprc_all71": 0.3553,
+          "macro_auroc_super5": 0.9145,
+          "macro_auprc_super5": 0.7945
+        }
+      },
+      "fold10": {
+        "macro_auroc_all71": 0.9135,
+        "macro_auprc_all71": 0.3553,
+        "macro_brier_all71": 0.01772,
+        "macro_ece_all71": 0.01293,
+        "macro_auroc_super5": 0.9145,
+        "macro_auprc_super5": 0.7945,
+        "macro_brier_super5": 0.0955,
+        "macro_ece_super5": 0.07184,
+        "super5_auroc": {
+          "NORM": 0.9357,
+          "MI": 0.9152,
+          "STTC": 0.9254,
+          "CD": 0.9082,
+          "HYP": 0.8879
+        },
+        "super5_auprc": {
+          "NORM": 0.9056,
+          "MI": 0.8094,
+          "STTC": 0.8074,
+          "CD": 0.8114,
+          "HYP": 0.6388
+        },
+        "super5_f1_tuned": {
+          "NORM": 0.8494,
+          "MI": 0.7265,
+          "STTC": 0.7441,
+          "CD": 0.7414,
+          "HYP": 0.572
+        },
+        "super5_recall_tuned": {
+          "NORM": 0.9076,
+          "MI": 0.7582,
+          "STTC": 0.7869,
+          "CD": 0.6935,
+          "HYP": 0.5534
+        },
+        "macro_f1_super5_tuned": 0.7267,
+        "macro_f1_all71_tuned": 0.3427,
+        "macro_f1_all71_at_0.5": 0.3015,
+        "critical_auroc": {
+          "AFIB": 0.9814,
+          "AFLT": 0.8916,
+          "3AVB": 0.9499,
+          "2AVB": 0.9627,
+          "CLBBB": 0.9908,
+          "CRBBB": 0.9984,
+          "AMI": 0.9056,
+          "IMI": 0.9141,
+          "ASMI": 0.9597,
+          "STE_": 0.7831,
+          "STD_": 0.8838,
+          "WPW": 0.8363,
+          "LNGQT": 0.8586,
+          "PACE": 0.9276,
+          "PVC": 0.9727
+        },
+        "critical_auprc": {
+          "AFIB": 0.9089,
+          "AFLT": 0.5857,
+          "3AVB": 0.0405,
+          "2AVB": 0.012,
+          "CLBBB": 0.903,
+          "CRBBB": 0.9345,
+          "AMI": 0.1537,
+          "IMI": 0.6507,
+          "ASMI": 0.7638,
+          "STE_": 0.0074,
+          "STD_": 0.2582,
+          "WPW": 0.5182,
+          "LNGQT": 0.1577,
+          "PACE": 0.6796,
+          "PVC": 0.7586
+        },
+        "critical_recall_tuned": {
+          "AFIB": 0.8224,
+          "AFLT": 0.5714,
+          "3AVB": 0.0,
+          "2AVB": 0.0,
+          "CLBBB": 0.9444,
+          "CRBBB": 0.963,
+          "AMI": 0.4286,
+          "IMI": 0.6292,
+          "ASMI": 0.7607,
+          "STE_": 0.0,
+          "STD_": 0.3366,
+          "WPW": 0.25,
+          "LNGQT": 0.3636,
+          "PACE": 0.6071,
+          "PVC": 0.7632
+        },
+        "critical_recall_at_spec95": {
+          "AFIB": 0.9408,
+          "AFLT": 0.7143,
+          "3AVB": 0.5,
+          "2AVB": 1.0,
+          "CLBBB": 0.9815,
+          "CRBBB": 1.0,
+          "AMI": 0.5714,
+          "IMI": 0.5693,
+          "ASMI": 0.7778,
+          "STE_": 0.3333,
+          "STD_": 0.3366,
+          "WPW": 0.625,
+          "LNGQT": 0.5455,
+          "PACE": 0.7857,
+          "PVC": 0.9211
+        },
+        "per_class_71_auroc": {
+          "1AVB": 0.9634,
+          "2AVB": 0.9627,
+          "3AVB": 0.9499,
+          "ABQRS": 0.8111,
+          "AFIB": 0.9814,
+          "AFLT": 0.8916,
+          "ALMI": 0.9589,
+          "AMI": 0.9056,
+          "ANEUR": 0.9414,
+          "ASMI": 0.9597,
+          "BIGU": 0.9758,
+          "CLBBB": 0.9908,
+          "CRBBB": 0.9984,
+          "DIG": 0.9355,
+          "EL": 0.9027,
+          "HVOLT": 0.9288,
+          "ILBBB": 0.8913,
+          "ILMI": 0.948,
+          "IMI": 0.9141,
+          "INJAL": 0.9747,
+          "INJAS": 0.9862,
+          "INJIL": 0.9695,
+          "INJIN": 0.9982,
+          "INJLA": 0.8356,
+          "INVT": 0.9682,
+          "IPLMI": 0.8706,
+          "IPMI": 0.7355,
+          "IRBBB": 0.9635,
+          "ISCAL": 0.945,
+          "ISCAN": 0.9389,
+          "ISCAS": 0.9624,
+          "ISCIL": 0.9472,
+          "ISCIN": 0.8755,
+          "ISCLA": 0.9197,
+          "ISC_": 0.9576,
+          "IVCD": 0.7508,
+          "LAFB": 0.9779,
+          "LAO/LAE": 0.8205,
+          "LMI": 0.9175,
+          "LNGQT": 0.8586,
+          "LOWT": 0.9172,
+          "LPFB": 0.8942,
+          "LPR": 0.9779,
+          "LVH": 0.9361,
+          "LVOLT": 0.9103,
+          "NDT": 0.909,
+          "NORM": 0.9358,
+          "NST_": 0.8477,
+          "NT_": 0.9314,
+          "PAC": 0.9314,
+          "PACE": 0.9276,
+          "PMI": 0.8399,
+          "PRC(S)": 0.6309,
+          "PSVT": 0.9991,
+          "PVC": 0.9727,
+          "QWAVE": 0.8611,
+          "RAO/RAE": 0.9392,
+          "RVH": 0.9469,
+          "SARRH": 0.8282,
+          "SBRAD": 0.9565,
+          "SEHYP": 1.0,
+          "SR": 0.898,
+          "STACH": 0.991,
+          "STD_": 0.8838,
+          "STE_": 0.7831,
+          "SVARR": 0.9225,
+          "SVTAC": 0.9821,
+          "TAB_": 0.6114,
+          "TRIGU": 0.9781,
+          "VCLVH": 0.8954,
+          "WPW": 0.8363
+        },
+        "per_class_71_auprc": {
+          "1AVB": 0.5111,
+          "2AVB": 0.012,
+          "3AVB": 0.0405,
+          "ABQRS": 0.4932,
+          "AFIB": 0.9089,
+          "AFLT": 0.5857,
+          "ALMI": 0.4098,
+          "AMI": 0.1537,
+          "ANEUR": 0.289,
+          "ASMI": 0.7638,
+          "BIGU": 0.201,
+          "CLBBB": 0.903,
+          "CRBBB": 0.9345,
+          "DIG": 0.1827,
+          "EL": 0.0234,
+          "HVOLT": 0.0274,
+          "ILBBB": 0.1371,
+          "ILMI": 0.4856,
+          "IMI": 0.6507,
+          "INJAL": 0.4991,
+          "INJAS": 0.5699,
+          "INJIL": 0.0314,
+          "INJIN": 0.2679,
+          "INJLA": 0.0048,
+          "INVT": 0.3016,
+          "IPLMI": 0.0286,
+          "IPMI": 0.0046,
+          "IRBBB": 0.6652,
+          "ISCAL": 0.298,
+          "ISCAN": 0.0532,
+          "ISCAS": 0.2629,
+          "ISCIL": 0.1965,
+          "ISCIN": 0.2389,
+          "ISCLA": 0.0575,
+          "ISC_": 0.6782,
+          "IVCD": 0.1282,
+          "LAFB": 0.8115,
+          "LAO/LAE": 0.1046,
+          "LMI": 0.1156,
+          "LNGQT": 0.1577,
+          "LOWT": 0.1785,
+          "LPFB": 0.3935,
+          "LPR": 0.3698,
+          "LVH": 0.7073,
+          "LVOLT": 0.1169,
+          "NDT": 0.5275,
+          "NORM": 0.9057,
+          "NST_": 0.1511,
+          "NT_": 0.2718,
+          "PAC": 0.4094,
+          "PACE": 0.6796,
+          "PMI": 0.0067,
+          "PRC(S)": 0.0012,
+          "PSVT": 0.4167,
+          "PVC": 0.7586,
+          "QWAVE": 0.2478,
+          "RAO/RAE": 0.3667,
+          "RVH": 0.2727,
+          "SARRH": 0.2707,
+          "SBRAD": 0.5758,
+          "SEHYP": 1.0,
+          "SR": 0.9528,
+          "STACH": 0.8841,
+          "STD_": 0.2582,
+          "STE_": 0.0074,
+          "SVARR": 0.3307,
+          "SVTAC": 0.0879,
+          "TAB_": 0.0044,
+          "TRIGU": 0.0294,
+          "VCLVH": 0.3361,
+          "WPW": 0.5182
+        }
+      }
+    }
+  },
+  "win_loss_71_classes": {
+    "vs_ecgfounder_all71": {
+      "hl_wins": 57,
+      "ties_within_0.002": 2,
+      "nn_wins": 12,
+      "top_hl_gains": [
+        [
+          "SARRH",
+          0.9622,
+          0.7502,
+          0.212
+        ],
+        [
+          "VCLVH",
+          0.9061,
+          0.7195,
+          0.1866
+        ],
+        [
+          "WPW",
+          0.9658,
+          0.783,
+          0.1828
+        ],
+        [
+          "PAC",
+          0.9761,
+          0.7989,
+          0.1772
+        ],
+        [
+          "PRC(S)",
+          0.9586,
+          0.7961,
+          0.1625
+        ],
+        [
+          "LVOLT",
+          0.9634,
+          0.8212,
+          0.1422
+        ],
+        [
+          "IPMI",
+          0.9185,
+          0.7939,
+          0.1246
+        ],
+        [
+          "RAO/RAE",
+          0.9718,
+          0.8489,
+          0.1229
+        ],
+        [
+          "HVOLT",
+          0.9426,
+          0.8289,
+          0.1137
+        ],
+        [
+          "ISCAN",
+          0.9144,
+          0.8159,
+          0.0985
+        ]
+      ],
+      "top_nn_gains": [
+        [
+          "IPLMI",
+          0.7631,
+          0.8633,
+          -0.1002
+        ],
+        [
+          "EL",
+          0.8613,
+          0.9383,
+          -0.077
+        ],
+        [
+          "ILBBB",
+          0.8761,
+          0.9374,
+          -0.0613
+        ],
+        [
+          "2AVB",
+          0.9213,
+          0.9731,
+          -0.0518
+        ],
+        [
+          "RVH",
+          0.8977,
+          0.9475,
+          -0.0498
+        ],
+        [
+          "AFLT",
+          0.894,
+          0.9328,
+          -0.0388
+        ],
+        [
+          "DIG",
+          0.8562,
+          0.8898,
+          -0.0336
+        ],
+        [
+          "TAB_",
+          0.4724,
+          0.4957,
+          -0.0233
+        ],
+        [
+          "QWAVE",
+          0.8269,
+          0.8421,
+          -0.0152
+        ],
+        [
+          "NST_",
+          0.8307,
+          0.8445,
+          -0.0138
+        ]
+      ]
+    },
+    "vs_supervised_resnet1d_76": {
+      "hl_wins": 39,
+      "ties_within_0.002": 7,
+      "nn_wins": 25,
+      "top_hl_gains": [
+        [
+          "PRC(S)",
+          0.9586,
+          0.6309,
+          0.3277
+        ],
+        [
+          "IPMI",
+          0.9185,
+          0.7355,
+          0.183
+        ],
+        [
+          "PMI",
+          0.9911,
+          0.8399,
+          0.1512
+        ],
+        [
+          "SARRH",
+          0.9622,
+          0.8282,
+          0.134
+        ],
+        [
+          "WPW",
+          0.9658,
+          0.8363,
+          0.1295
+        ],
+        [
+          "LPFB",
+          0.9938,
+          0.8942,
+          0.0996
+        ],
+        [
+          "LVOLT",
+          0.9634,
+          0.9103,
+          0.0531
+        ],
+        [
+          "LAO/LAE",
+          0.8731,
+          0.8205,
+          0.0526
+        ],
+        [
+          "3AVB",
+          0.9989,
+          0.9499,
+          0.049
+        ],
+        [
+          "ISCIN",
+          0.9202,
+          0.8755,
+          0.0447
+        ]
+      ],
+      "top_nn_gains": [
+        [
+          "TAB_",
+          0.4724,
+          0.6114,
+          -0.139
+        ],
+        [
+          "IPLMI",
+          0.7631,
+          0.8706,
+          -0.1075
+        ],
+        [
+          "DIG",
+          0.8562,
+          0.9355,
+          -0.0793
+        ],
+        [
+          "RVH",
+          0.8977,
+          0.9469,
+          -0.0492
+        ],
+        [
+          "EL",
+          0.8613,
+          0.9027,
+          -0.0414
+        ],
+        [
+          "2AVB",
+          0.9213,
+          0.9627,
+          -0.0414
+        ],
+        [
+          "QWAVE",
+          0.8269,
+          0.8611,
+          -0.0342
+        ],
+        [
+          "SVARR",
+          0.8892,
+          0.9225,
+          -0.0333
+        ],
+        [
+          "SEHYP",
+          0.9722,
+          1.0,
+          -0.0278
+        ],
+        [
+          "NT_",
+          0.9042,
+          0.9314,
+          -0.0272
+        ]
+      ]
+    }
+  },
+  "cooccurrence_w2_findings": {
+    "IMI": {
+      "self_weight": 0.7016,
+      "top_boosters": [
+        [
+          "ABQRS",
+          0.1407
+        ],
+        [
+          "SARRH",
+          0.0503
+        ],
+        [
+          "SBRAD",
+          0.0478
+        ],
+        [
+          "LVOLT",
+          0.046
+        ],
+        [
+          "STACH",
+          0.0365
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "ALMI",
+          -0.1691
+        ],
+        [
+          "ILMI",
+          -0.1057
+        ],
+        [
+          "LMI",
+          -0.1042
+        ],
+        [
+          "WPW",
+          -0.1032
+        ],
+        [
+          "IPLMI",
+          -0.0881
+        ]
+      ]
+    },
+    "AMI": {
+      "self_weight": 0.5299,
+      "top_boosters": [
+        [
+          "ASMI",
+          0.1083
+        ],
+        [
+          "RAO/RAE",
+          0.048
+        ],
+        [
+          "LVOLT",
+          0.0443
+        ],
+        [
+          "NT_",
+          0.0441
+        ],
+        [
+          "IRBBB",
+          0.0415
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "ILMI",
+          -0.1499
+        ],
+        [
+          "INJAS",
+          -0.1272
+        ],
+        [
+          "LMI",
+          -0.0726
+        ],
+        [
+          "ALMI",
+          -0.0641
+        ],
+        [
+          "IMI",
+          -0.0581
+        ]
+      ]
+    },
+    "ASMI": {
+      "self_weight": 0.6553,
+      "top_boosters": [
+        [
+          "AMI",
+          0.0613
+        ],
+        [
+          "STD_",
+          0.0338
+        ],
+        [
+          "CRBBB",
+          0.025
+        ],
+        [
+          "PAC",
+          0.0249
+        ],
+        [
+          "ABQRS",
+          0.0242
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "ILMI",
+          -0.1276
+        ],
+        [
+          "IMI",
+          -0.106
+        ],
+        [
+          "INJAS",
+          -0.0644
+        ],
+        [
+          "INJAL",
+          -0.04
+        ],
+        [
+          "ALMI",
+          -0.032
+        ]
+      ]
+    },
+    "AFIB": {
+      "self_weight": 0.4126,
+      "top_boosters": [
+        [
+          "NST_",
+          0.0292
+        ],
+        [
+          "DIG",
+          0.0189
+        ],
+        [
+          "ASMI",
+          0.0131
+        ],
+        [
+          "STD_",
+          0.0102
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "SR",
+          -0.1569
+        ],
+        [
+          "STACH",
+          -0.0789
+        ],
+        [
+          "SBRAD",
+          -0.0454
+        ],
+        [
+          "PACE",
+          -0.0406
+        ],
+        [
+          "SARRH",
+          -0.0196
+        ]
+      ]
+    },
+    "AFLT": {
+      "self_weight": 0.2718,
+      "top_boosters": [
+        [
+          "SVARR",
+          0.0428
+        ],
+        [
+          "NST_",
+          0.0382
+        ],
+        [
+          "SVTAC",
+          0.0173
+        ],
+        [
+          "LAO/LAE",
+          0.0144
+        ],
+        [
+          "PSVT",
+          0.0141
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "SR",
+          -0.0654
+        ],
+        [
+          "PACE",
+          -0.0387
+        ],
+        [
+          "SBRAD",
+          -0.0379
+        ],
+        [
+          "NORM",
+          -0.0236
+        ],
+        [
+          "NDT",
+          -0.0231
+        ]
+      ]
+    },
+    "CLBBB": {
+      "self_weight": 0.4534,
+      "top_boosters": [
+        [
+          "LAO/LAE",
+          0.0222
+        ],
+        [
+          "ILBBB",
+          0.0117
+        ],
+        [
+          "AFIB",
+          0.0109
+        ],
+        [
+          "ISC_",
+          0.0108
+        ],
+        [
+          "SR",
+          0.0107
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "LAFB",
+          -0.1007
+        ],
+        [
+          "IRBBB",
+          -0.1001
+        ],
+        [
+          "CRBBB",
+          -0.0914
+        ],
+        [
+          "NORM",
+          -0.043
+        ],
+        [
+          "LPFB",
+          -0.0379
+        ]
+      ]
+    },
+    "CRBBB": {
+      "self_weight": 0.8438,
+      "top_boosters": [
+        [
+          "LPR",
+          0.0412
+        ],
+        [
+          "ILMI",
+          0.0371
+        ],
+        [
+          "ISCIL",
+          0.0354
+        ],
+        [
+          "INJAL",
+          0.0272
+        ],
+        [
+          "ASMI",
+          0.0265
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "WPW",
+          -0.0581
+        ],
+        [
+          "CLBBB",
+          -0.0505
+        ],
+        [
+          "PMI",
+          -0.0488
+        ],
+        [
+          "LPFB",
+          -0.0483
+        ],
+        [
+          "RAO/RAE",
+          -0.0273
+        ]
+      ]
+    },
+    "NORM": {
+      "self_weight": 0.3539,
+      "top_boosters": [
+        [
+          "IVCD",
+          0.1339
+        ],
+        [
+          "IRBBB",
+          0.0916
+        ],
+        [
+          "NT_",
+          0.0653
+        ],
+        [
+          "1AVB",
+          0.0551
+        ],
+        [
+          "SVARR",
+          0.0361
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "ILMI",
+          -0.1932
+        ],
+        [
+          "AFLT",
+          -0.1907
+        ],
+        [
+          "PACE",
+          -0.1177
+        ],
+        [
+          "ISCAS",
+          -0.1112
+        ],
+        [
+          "INJAS",
+          -0.1084
+        ]
+      ]
+    },
+    "STD_": {
+      "self_weight": 0.8066,
+      "top_boosters": [
+        [
+          "LOWT",
+          0.2397
+        ],
+        [
+          "DIG",
+          0.166
+        ],
+        [
+          "QWAVE",
+          0.1535
+        ],
+        [
+          "LPR",
+          0.1029
+        ],
+        [
+          "IPLMI",
+          0.0826
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "VCLVH",
+          -0.1242
+        ],
+        [
+          "PMI",
+          -0.096
+        ],
+        [
+          "ISCAS",
+          -0.0851
+        ],
+        [
+          "ABQRS",
+          -0.0744
+        ],
+        [
+          "SVARR",
+          -0.0741
+        ]
+      ]
+    },
+    "STE_": {
+      "self_weight": 0.0057,
+      "top_boosters": [
+        [
+          "AMI",
+          0.0258
+        ],
+        [
+          "ANEUR",
+          0.0214
+        ],
+        [
+          "NST_",
+          0.0179
+        ],
+        [
+          "ISCIN",
+          0.0147
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "NT_",
+          -0.0117
+        ],
+        [
+          "LPR",
+          -0.0117
+        ],
+        [
+          "VCLVH",
+          -0.0113
+        ],
+        [
+          "AFLT",
+          -0.0104
+        ]
+      ]
+    },
+    "LVH": {
+      "self_weight": 0.772,
+      "top_boosters": [
+        [
+          "VCLVH",
+          0.1673
+        ],
+        [
+          "ISC_",
+          0.1538
+        ],
+        [
+          "LVOLT",
+          0.101
+        ],
+        [
+          "NT_",
+          0.0602
+        ],
+        [
+          "INJIN",
+          0.0449
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "NST_",
+          -0.1473
+        ],
+        [
+          "RAO/RAE",
+          -0.0844
+        ],
+        [
+          "LAO/LAE",
+          -0.0779
+        ],
+        [
+          "ISCAL",
+          -0.0771
+        ],
+        [
+          "LOWT",
+          -0.076
+        ]
+      ]
+    },
+    "PVC": {
+      "self_weight": 0.4572,
+      "top_boosters": [
+        [
+          "SARRH",
+          0.0333
+        ],
+        [
+          "PAC",
+          0.0196
+        ],
+        [
+          "BIGU",
+          0.0191
+        ],
+        [
+          "IVCD",
+          0.0114
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "SBRAD",
+          -0.02
+        ],
+        [
+          "SR",
+          -0.0185
+        ],
+        [
+          "PACE",
+          -0.0185
+        ]
+      ]
+    },
+    "3AVB": {
+      "self_weight": 0.0788,
+      "top_boosters": [
+        [
+          "BIGU",
+          0.025
+        ],
+        [
+          "PMI",
+          0.024
+        ],
+        [
+          "ISCAS",
+          0.0147
+        ],
+        [
+          "LNGQT",
+          0.012
+        ],
+        [
+          "STD_",
+          0.0112
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "NT_",
+          -0.027
+        ],
+        [
+          "AMI",
+          -0.0172
+        ],
+        [
+          "SR",
+          -0.0152
+        ],
+        [
+          "NST_",
+          -0.0133
+        ],
+        [
+          "AFLT",
+          -0.0125
+        ]
+      ]
+    },
+    "WPW": {
+      "self_weight": 0.5409,
+      "top_boosters": [
+        [
+          "STD_",
+          0.0271
+        ],
+        [
+          "ABQRS",
+          0.0247
+        ],
+        [
+          "SVARR",
+          0.0236
+        ],
+        [
+          "LOWT",
+          0.0159
+        ],
+        [
+          "IPLMI",
+          0.0155
+        ]
+      ],
+      "top_suppressors": [
+        [
+          "LAFB",
+          -0.0404
+        ],
+        [
+          "1AVB",
+          -0.0373
+        ],
+        [
+          "IRBBB",
+          -0.0365
+        ],
+        [
+          "CLBBB",
+          -0.0323
+        ],
+        [
+          "IVCD",
+          -0.0319
+        ]
+      ]
+    }
+  },
+  "targeted_zero_forgetting_patch": {
+    "target_class": "STE_",
+    "patch_wall_clock_ms": 93.79,
+    "max_prob_drift_on_other_70_classes": 1.1026859283447266e-06,
+    "ste_auroc_before": 0.7907,
+    "ste_auroc_after": 0.3544,
+    "ste_recall_before": 0.0,
+    "ste_recall_after_high_sens_patch": 0.0
+  }
+}
