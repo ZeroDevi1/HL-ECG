@@ -10,11 +10,15 @@ models/
 *.zip
 *.pt
 *.pth
+*.ckpt
 *.onnx
 
-# Large temporary numpy arrays (keep compact results/hl_std12_w2.npy)
+# Large temporary numpy arrays (keep compact results/hl_std12_w2.npy and results/matched/*.json)
 results/*_probs.npy
 results/*_probs_*.npy
+results/matched/*.npy
+results/matched/*.npz
+results/matched/*.hlw
 
 # LaTeX build artifacts
 paper/*.aux

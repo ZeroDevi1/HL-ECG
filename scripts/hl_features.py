@@ -630,7 +630,12 @@ def _extract_v2_spectral_and_kernels(
             tpl_conv_feats[:, col, 2] = np.mean(np.maximum(z, 0.0), axis=1)
             col += 1
 
-    # 3. Full 10-second MiniROCKET-style spatial-temporal {-1, +2} dilated kernels
+    return np.concatenate([spec_feats.ravel(), tpl_conv_feats.ravel(), extract_signal_kernels(x_clean, mode)])
+
+
+def extract_signal_kernels(x_clean: np.ndarray, mode: Mode) -> np.ndarray:
+    """Full-record kernel block shared with the standalone timing ablation."""
+    T = x_clean.shape[1]
     # Construct clinical spatial projections [C_sp, T]
     sp_spec = SPATIAL_CHANNELS_STD12 if mode == "std12" else SPATIAL_CHANNELS_LIMB6
     C_sp = len(sp_spec)
@@ -669,11 +674,7 @@ def _extract_v2_spectral_and_kernels(
                 sig_conv_feats[ci, di, ki, 2] = float(np.max(z))
                 sig_conv_feats[ci, di, ki, 3] = float(np.mean(np.maximum(z, 0.0)))
 
-    return np.concatenate([
-        spec_feats.ravel(),
-        tpl_conv_feats.ravel(),
-        sig_conv_feats.ravel(),
-    ])
+    return sig_conv_feats.ravel()
 
 
 def _extract_v3_targeted(

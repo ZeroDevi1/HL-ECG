@@ -1,0 +1,20 @@
+{
+  "HHI-XR": {
+    "stem": "xresnet_all",
+    "sha256": "469d01ab57ec121f26815c8900283156317b69f1e19fc7d278fc27dffa2afdf9",
+    "epoch": 22,
+    "params": 930375,
+    "lightning": "1.9.0",
+    "stored_val": 0.9214127947311583,
+    "local_val": 0.9284521816465927
+  },
+  "HHI-Inc": {
+    "stem": "inception_all",
+    "sha256": "8affb1ed43c06824244379b117c7b6ba4022262e49c2a0ae6b62b487c38adb9e",
+    "epoch": 66,
+    "params": 18596238,
+    "lightning": "1.9.0",
+    "stored_val": 0.9163897147872373,
+    "local_val": 0.9247965399207899
+  }
+}

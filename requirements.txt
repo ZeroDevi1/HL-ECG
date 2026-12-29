@@ -5,6 +5,8 @@ scikit-learn>=1.4
 pandas>=2.1
 matplotlib>=3.8
 
-# Optional: only required if reproducing PyTorch/ONNX neural baselines
+# Optional: required if reproducing PyTorch/ONNX neural baselines, matched CPU timing, or cluster bootstrap
 # torch>=2.3
 # onnxruntime>=1.18
+# numba>=0.60
+# threadpoolctl>=3.5
